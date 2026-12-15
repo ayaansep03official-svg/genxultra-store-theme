@@ -2689,27 +2689,29 @@ letter-spacing:-.02em
 :focus-visible{outline:2px solid #000;outline-offset:2px}
 .centered-top-container :focus-visible,.sidebar-container :focus-visible{outline-color:#fff}
 
-/* Remove Blogger's legacy header wrappers completely on the custom storefront.
-   The GX header is rendered independently by the storefront script. */
-body.gx-store-active .blog-name.container,
-body.gx-store-active .centered-top-container,
-body.gx-store-active .centered-top-placeholder,
-body.gx-store-active .centered-top {
+/* Remove the leftover Blogger header frame when its title widget is removed. */
+.gx-store-active .centered-top-container,
+.gx-store-active .centered-top-placeholder,
+.gx-store-active .centered-top,
+.gx-store-active .blog-name,
+.gx-store-active .sticky{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.gx-store-active .blog-name .widget.Header,
+.gx-store-active #header,
+.gx-store-active .widget.Header{
   display:none!important;
+}
+.gx-store-active .centered-top-container,
+.gx-store-active .centered-top-placeholder{
   min-height:0!important;
   height:0!important;
-  margin:0!important;
   padding:0!important;
-  border:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
+  margin:0!important;
   overflow:hidden!important;
-}
-
-/* Legacy Header widget fallback */
-body.gx-store-active #header,
-body.gx-store-active .widget.Header {
-  display:none!important;
 }
 
 /* ---------- storefront (homepage) ---------- */
