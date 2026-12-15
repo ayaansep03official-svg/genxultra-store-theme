@@ -3640,6 +3640,23 @@ html.gx-day-mode #gx-store .gx-buy,html.gx-day-mode #gx-store .gx-buy:visited{co
   #gx-store .gx-card,#gx-store .gx-media img,#gx-store .gx-chip,#gx-store .gx-buy{transition:none}
 }
 
+
+/* ---------- FIX: keep product images clear in dark theme ---------- */
+#gx-store .gx-media{
+  background:#f1f5f9!important;
+}
+#gx-store .gx-media img{
+  mix-blend-mode:normal!important;
+  opacity:1!important;
+  filter:none!important;
+}
+#gx-store .gx-card:hover .gx-media img{
+  filter:none!important;
+}
+html.gx-day-mode #gx-store .gx-media{
+  background:#f1f5f9!important;
+}
+
 ]]></b:skin>
 
     <b:template-skin>
