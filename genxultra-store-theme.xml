@@ -4400,25 +4400,21 @@ cursor:pointer
 
     <script type='module'>
 //<![CDATA[
-/* GENXULTRA STORE: storefront + admin panel (Firebase Auth + Realtime Database) */
+/*GENXULTRA STORE: storefront + admin panel (Firebase Auth + Realtime Database) */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, onValue, push, set, update, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, onValue, push, set, update, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";*/
 
-/* ============ SETTINGS: fill in once ============
-   These web-app values are public identifiers (Firebase console > Project settings > Your apps).
-   They are NOT secrets. Never put a password or service-account key here. */
 const FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://PASTE_PROJECT_ID-default-rtdb.firebaseio.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyCAi7y7dagpRyyjY1qgoNZQLccx60oNGhU",
+  authDomain: "genxultrastore.firebaseapp.com",
+  databaseURL: "https://genxultrastore-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "genxultrastore",
+  appId: "1:372230627261:web:8b9a9c19f73ffb0b787cd4"
 };
-const PRODUCTS_PATH = "products"; /* database node that holds products */
-const ADMIN_UID = "";             /* optional: your admin UID. Only hides the panel for other accounts; your database rules do the real enforcing */
-/* ================================================ */
 
+const PRODUCTS_PATH = "products";
+const ADMIN_UID = "Mm8GeW0NFkeMh5GMfVenULmJgtf2";
 const CUR = "\u09F3";
 const ADMIN_PATH = "/p/admin.html";
 const configured = !Object.values(FIREBASE_CONFIG).some(function (v) { return /PASTE_/.test(v); });
