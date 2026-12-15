@@ -3397,6 +3397,70 @@ header.centered-top-container .gx-brandbar{gap:clamp(12px,2vw,26px);}
   #gx-store .gx-chip:hover,#gx-store .gx-buy:hover{transform:none}
 }
 
+
+/* ================= DAY / NIGHT MODE SWITCH ================= */
+.gx-theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex:0 0 auto;padding:10px 13px;border:1px solid rgba(0,217,255,.38);
+  border-radius:999px;background:rgba(255,255,255,.06);color:#f4f8ff;
+  font:700 12px/1 Arial,sans-serif;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.gx-theme-toggle:hover{transform:translateY(-2px);background:rgba(0,217,255,.12);border-color:#00d9ff}
+.gx-theme-icon{font-size:16px;line-height:1;color:#00d9ff}
+@media(max-width:760px){
+  .gx-theme-toggle{order:2;margin-left:auto;padding:9px 11px}
+  .gx-brand-cta{order:2;margin-left:0}
+}
+html.gx-day-mode body{background:#f4f7fc!important;color:#172033!important}
+html.gx-day-mode header.centered-top-container{
+  background:rgba(255,255,255,.97)!important;color:#172033!important;
+  border-bottom-color:rgba(113,59,219,.16);
+  box-shadow:0 10px 30px rgba(30,50,90,.10)
+}
+html.gx-day-mode header.centered-top-container .gx-brandbar:after{
+  background:linear-gradient(90deg,transparent,rgba(113,59,219,.35),rgba(0,170,205,.35),transparent)
+}
+html.gx-day-mode .gx-brand-title{color:#10182b!important}
+html.gx-day-mode .gx-brand-tagline{color:#64748b}
+html.gx-day-mode .gx-brand-nav .gx-nav-link{color:#34415a!important}
+html.gx-day-mode .gx-brand-nav .gx-nav-link:hover,
+html.gx-day-mode .gx-brand-nav .gx-nav-link[aria-current="page"]{color:#172033!important;background:rgba(113,59,219,.08)}
+html.gx-day-mode .gx-theme-toggle{background:#f1f5fb;color:#25324a;border-color:#d8e1ef}
+html.gx-day-mode .gx-theme-icon{color:#713bdb}
+html.gx-day-mode #gx-store{
+  background:radial-gradient(ellipse at 12% 0%,rgba(113,59,219,.08),transparent 38%),
+    radial-gradient(ellipse at 92% 18%,rgba(0,217,255,.07),transparent 32%),#fff;
+  color:#172033;border-color:#e4eaf3;box-shadow:0 20px 60px rgba(30,50,90,.08)
+}
+html.gx-day-mode #gx-store .gx-hero{
+  background:linear-gradient(120deg,#f0eaff,#fff 58%,#e8fbff);
+  border-color:#e3d9ff;box-shadow:0 16px 38px rgba(48,61,100,.08)
+}
+html.gx-day-mode #gx-store .gx-hero h2{color:#111827;text-shadow:none}
+html.gx-day-mode #gx-store .gx-hero p{color:#536078}
+html.gx-day-mode #gx-store .gx-hero-pills span{color:#334155;border-color:#d8dced;background:rgba(255,255,255,.72)}
+html.gx-day-mode #gx-store .gx-art-word{color:#fff}
+html.gx-day-mode #gx-store .gx-promo-strip{color:#64748b;border-bottom-color:#e5eaf2}
+html.gx-day-mode #gx-store .gx-promo-strip strong{color:#1e293b}
+html.gx-day-mode #gx-store .gx-search input{background:#f8fafc;color:#172033;border-color:#dbe4f0}
+html.gx-day-mode #gx-store .gx-search input::placeholder{color:#8792a5}
+html.gx-day-mode #gx-store .gx-chip{background:#fff;color:#475569;border-color:#e2e8f0}
+html.gx-day-mode #gx-store .gx-chip:hover{background:#eff6ff;color:#1d4ed8;border-color:#93c5fd}
+html.gx-day-mode #gx-store .gx-chip[aria-pressed="true"]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+html.gx-day-mode #gx-store .gx-count,html.gx-day-mode #gx-store .gx-sort{color:#64748b}
+html.gx-day-mode #gx-store .gx-sort select{background:#fff;color:#172033;border-color:#dbe4f0}
+html.gx-day-mode #gx-store .gx-section-heading h2{color:#172033}
+html.gx-day-mode #gx-store .gx-section-note{color:#64748b}
+html.gx-day-mode #gx-store .gx-card{background:#fff;border-color:#e2e8f0;box-shadow:0 6px 22px rgba(15,35,65,.06)}
+html.gx-day-mode #gx-store .gx-card:hover{border-color:#a5b4fc;box-shadow:0 16px 34px rgba(15,35,65,.12)}
+html.gx-day-mode #gx-store .gx-name a,html.gx-day-mode #gx-store .gx-name a:visited{color:#172033}
+html.gx-day-mode #gx-store .gx-cat{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}
+html.gx-day-mode #gx-store .gx-price{color:#1d4ed8}
+html.gx-day-mode #gx-store .gx-empty{background:#fff;color:#64748b;border-color:#cbd5e1}
+html.gx-day-mode #gx-store .gx-empty strong{color:#172033}
+@media(prefers-reduced-motion:reduce){.gx-theme-toggle{transition:none}.gx-theme-toggle:hover{transform:none}}
+
 ]]></b:skin>
 
     <b:template-skin>
@@ -5632,7 +5696,30 @@ function initBrandHeader() {
   });
   nav.append(homeLink, productsLink);
 
-  bar.append(mark, copy, nav, cta);
+  const themeToggle = document.createElement("button");
+  themeToggle.type = "button";
+  themeToggle.className = "gx-theme-toggle";
+  themeToggle.setAttribute("aria-label", "Switch to day mode");
+  themeToggle.setAttribute("aria-pressed", "false");
+  themeToggle.innerHTML = '<span class="gx-theme-icon" aria-hidden="true">☀</span><span class="gx-theme-label">Day</span>';
+  function applyStoreTheme(theme) {
+    const day = theme === "day";
+    document.documentElement.classList.toggle("gx-day-mode", day);
+    themeToggle.setAttribute("aria-pressed", day ? "true" : "false");
+    themeToggle.setAttribute("aria-label", day ? "Switch to night mode" : "Switch to day mode");
+    themeToggle.innerHTML = day
+      ? '<span class="gx-theme-icon" aria-hidden="true">☾</span><span class="gx-theme-label">Night</span>'
+      : '<span class="gx-theme-icon" aria-hidden="true">☀</span><span class="gx-theme-label">Day</span>';
+    try { localStorage.setItem("gx-store-theme", theme); } catch (e) {}
+  }
+  let savedTheme = "night";
+  try { savedTheme = localStorage.getItem("gx-store-theme") || "night"; } catch (e) {}
+  applyStoreTheme(savedTheme === "day" ? "day" : "night");
+  themeToggle.addEventListener("click", function () {
+    applyStoreTheme(document.documentElement.classList.contains("gx-day-mode") ? "night" : "day");
+  });
+
+  bar.append(mark, copy, nav, themeToggle, cta);
   const blogName = top.querySelector(".blog-name");
   if (blogName) top.insertBefore(bar, blogName);
   else top.insertBefore(bar, top.firstChild);
