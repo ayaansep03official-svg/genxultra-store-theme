@@ -3196,6 +3196,22 @@ header.centered-top-container .search-expand{
   .gx-brand-mark,.gx-brand-cta{transition:none}
 }
 
+
+/* Smooth header navigation + entrance motion */
+header.centered-top-container .gx-brandbar{gap:clamp(12px,2vw,26px);}
+.gx-brand-nav{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.gx-brand-nav .gx-nav-link{position:relative;display:inline-flex;align-items:center;padding:10px 13px;border-radius:999px;color:#dce7fa!important;text-decoration:none!important;font:700 13px/1 Arial,sans-serif;transition:color .22s ease,background .22s ease,transform .22s ease;}
+.gx-brand-nav .gx-nav-link:after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,#713bdb,#00d9ff);transform:scaleX(0);transform-origin:left;transition:transform .22s ease;}
+.gx-brand-nav .gx-nav-link:hover,.gx-brand-nav .gx-nav-link[aria-current="page"]{color:#fff!important;background:rgba(255,255,255,.07);transform:translateY(-1px);}
+.gx-brand-nav .gx-nav-link:hover:after,.gx-brand-nav .gx-nav-link[aria-current="page"]:after{transform:scaleX(1);}
+.gx-brand-cta{animation:gxCtaFloat 4s ease-in-out infinite;}
+@keyframes gxCtaFloat{0%,100%{box-shadow:0 0 0 rgba(0,217,255,0)}50%{box-shadow:0 0 22px rgba(0,217,255,.13)}}
+.gx-card{animation:gxCardIn .5s ease both;}
+@keyframes gxCardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+#gx-store{scroll-margin-top:24px;}
+@media(max-width:760px){header.centered-top-container .gx-brandbar{flex-wrap:wrap;gap:12px;padding:12px 0 16px;} .gx-brand-nav{order:3;width:100%;margin:0;justify-content:center;} .gx-brand-nav .gx-nav-link{padding:10px 17px;} .gx-brand-cta{margin-left:auto;padding:10px 13px;font-size:11px;}}
+@media(max-width:420px){.gx-brand-mark{flex-basis:48px;width:48px;height:48px;border-radius:15px;font-size:21px}.gx-brand-title{font-size:22px!important}.gx-brand-kicker{font-size:8px}.gx-brand-tagline{font-size:10px}.gx-brand-cta{gap:6px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.gx-brandbar,.gx-brand-cta,.gx-card{animation:none!important}.gx-brand-nav .gx-nav-link,.gx-brand-nav .gx-nav-link:after{transition:none!important}}
 ]]></b:skin>
 
     <b:template-skin>
@@ -4861,7 +4877,25 @@ function initBrandHeader() {
   arrow.textContent = "↗";
   cta.appendChild(arrow);
 
-  bar.append(mark, copy, cta);
+  const nav = document.createElement("nav");
+  nav.className = "gx-brand-nav";
+  nav.setAttribute("aria-label", "Main navigation");
+  const homeLink = document.createElement("a");
+  homeLink.href = home;
+  homeLink.textContent = "Home";
+  homeLink.className = "gx-nav-link";
+  if (location.pathname === "/" || location.pathname === "") homeLink.setAttribute("aria-current", "page");
+  const productsLink = document.createElement("a");
+  productsLink.href = home + "#gx-store";
+  productsLink.textContent = "Products";
+  productsLink.className = "gx-nav-link gx-nav-products";
+  productsLink.addEventListener("click", function (e) {
+    const target = document.getElementById("gx-store");
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: smooth(), block: "start" }); history.replaceState(null, "", "#gx-store"); }
+  });
+  nav.append(homeLink, productsLink);
+
+  bar.append(mark, copy, nav, cta);
   const blogName = top.querySelector(".blog-name");
   if (blogName) top.insertBefore(bar, blogName);
   else top.insertBefore(bar, top.firstChild);
