@@ -2958,6 +2958,99 @@ cursor:pointer
   #gx-admin{padding-left:14px;padding-right:14px}
   #gx-admin .gx-login{margin:24px auto;padding:22px}
 }
+
+/* ---------- GENXULTRA classic black & white storefront design ---------- */
+body{background:#f5f5f5;color:#111}
+.centered-top-container{
+  background:#111!important;color:#fff!important;
+  padding:20px 7%!important;box-shadow:none!important
+}
+.centered-top-container a,
+.centered-top-container .blog-name,
+.centered-top-container .blog-name a,
+.centered-top-container .header-widget,
+.centered-top-container .header-widget a{color:#fff!important}
+.centered-top-container .centered-top{max-width:1200px;margin:0 auto}
+.gx-admin-nav-link,.gx-admin-nav-link:visited{
+  background:#fff!important;color:#111!important;border:1px solid #fff!important;
+  border-radius:5px!important;padding:12px 20px!important;min-height:40px!important;
+  font-weight:700!important
+}
+.gx-admin-nav-link:hover{background:#dcdcdc!important;color:#000!important}
+#gx-store{
+  max-width:1150px;margin:0 auto;padding:0 20px 56px;
+  background:transparent
+}
+.gx-hero{
+  margin:0 -20px 32px;padding:65px 20px;
+  background:#171717;color:#fff;text-align:center
+}
+#gx-store .gx-hero h2{
+  max-width:900px;margin:0 auto 15px;text-align:center;
+  color:#fff;font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.025em
+}
+#gx-store .gx-hero p{max-width:650px;margin:0 auto;color:#ccc;line-height:1.65}
+.gx-bar{border:0}
+.gx-search input{
+  padding:15px;border:1px solid #ddd;border-radius:7px;
+  background:#fff;font-size:16px
+}
+.gx-search input:focus-visible{border:1px solid #111;padding:15px;outline:2px solid #bbb}
+.gx-cats{gap:10px;padding:0;margin:18px 0 8px;overflow:visible;flex-wrap:wrap}
+.gx-chip,.gx-chip[aria-pressed="true"]{
+  padding:10px 18px;border:0;border-radius:5px;
+  background:#111;color:#fff
+}
+.gx-chip:hover{background:#555;color:#fff}
+.gx-sortrow{padding:14px 0 20px}
+.gx-sort select{border:1px solid #ddd;border-radius:5px;padding:9px 12px}
+.gx-grid{
+  gap:22px;border:0;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr))
+}
+.gx-card{
+  overflow:hidden;border:0;border-radius:9px;
+  box-shadow:0 2px 10px rgba(0,0,0,.07);
+  transition:transform .18s ease,box-shadow .18s ease
+}
+.gx-card:hover{transform:translateY(-3px);box-shadow:0 7px 20px rgba(0,0,0,.11)}
+.gx-media{background:#eee}
+.gx-info{padding:16px}
+.gx-cat{display:inline-block;background:#eee;color:#444;padding:5px 9px;border-radius:4px;align-self:flex-start}
+.gx-name{font-size:17px}
+.gx-row{gap:12px}
+.gx-price{font-size:1.25rem}
+.gx-buy,.gx-buy:visited{
+  padding:12px;border-radius:5px;background:#111;color:#fff
+}
+.gx-buy:hover{background:#444;color:#fff}
+.gx-empty{padding:30px;border:0;border-radius:9px;background:#fff;text-align:center}
+#gx-admin{
+  margin:35px auto;padding:32px 24px 56px;
+  background:#fff;border-radius:10px;
+  box-shadow:0 2px 12px rgba(0,0,0,.06)
+}
+#gx-admin .gx-box{
+  border:1px solid #e2e2e2;border-radius:9px;
+  background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)
+}
+#gx-admin input,#gx-admin select,#gx-admin textarea{
+  border:1px solid #ddd;border-radius:5px;background:#fff
+}
+#gx-admin button,#gx-admin .gx-btn{
+  border-radius:5px
+}
+@media(max-width:600px){
+  .centered-top-container{padding:18px 14px!important}
+  .gx-hero{padding:48px 18px}
+  #gx-store{padding-left:14px;padding-right:14px}
+  .gx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gx-info{padding:11px}
+  .gx-name{font-size:15px}
+  .gx-buy,.gx-buy:visited{font-size:.85rem;padding:10px 6px}
+  #gx-admin{margin:15px 10px;padding:22px 14px 36px}
+}
+
 ]]></b:skin>
 
     <b:template-skin>
