@@ -3197,21 +3197,16 @@ header.centered-top-container .search-expand{
 }
 
 
-/* Fixed header: stay in the exact same screen position while scrolling */
+/* Stable sticky header: stays at the top without covering page content */
 header.centered-top-container{
-  position:fixed;
+  position:sticky;
   top:0;
-  left:0;
-  right:0;
   width:100%;
   z-index:1000;
   background:rgba(11,16,32,.96);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
   box-shadow:0 8px 28px rgba(0,0,0,.22);
-}
-body.gx-fixed-header-ready{
-  padding-top:var(--gx-header-height,0px);
 }
 
 /* Smooth header navigation + entrance motion */
@@ -5477,8 +5472,6 @@ function fitHeader() {
   const b = document.querySelector(".bg-photo-overlay");
   if (!hd) return;
   const headerHeight = Math.ceil(hd.getBoundingClientRect().height);
-  document.documentElement.style.setProperty("--gx-header-height", headerHeight + "px");
-  document.body.classList.add("gx-fixed-header-ready");
   if (!a || !b || hd.classList.contains("sticky")) return;
   const bottom = Math.ceil(headerHeight + 12);
   if (bottom > 80) {
