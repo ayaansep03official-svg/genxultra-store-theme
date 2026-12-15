@@ -3199,15 +3199,15 @@ header.centered-top-container .search-expand{
 
 /* Header positioned absolutely at the top of the page */
 header.centered-top-container{
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
+  position:static;
+  top:auto;
+  left:auto;
+  right:auto;
   width:100%;
-  max-width:100%;
+  max-width:none;
   margin:0;
   box-sizing:border-box;
-  z-index:1000;
+  z-index:auto;
   border-radius:0 0 20px 20px;
   overflow:hidden;
   background:rgba(11,16,32,.96);
