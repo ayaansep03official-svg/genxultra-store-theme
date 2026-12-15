@@ -3766,6 +3766,49 @@ html.gx-day-mode #gx-store .gx-search input::placeholder{color:#64748b}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* ---------- GENXULTRA FINAL PASS: bilingual search + trust details ---------- */
+#gx-store .gx-store-note{
+  margin:30px 0 0;
+  padding:18px clamp(14px,3vw,26px);
+  border:1px solid rgba(151,174,224,.17);
+  border-radius:18px;
+  background:linear-gradient(115deg,rgba(113,59,219,.09),rgba(0,217,255,.045));
+  text-align:center;
+}
+#gx-store .gx-store-note p{
+  margin:0;
+  font-size:12px;
+  line-height:1.7;
+  color:#aebbd1;
+}
+#gx-store .gx-store-note .gx-affiliate-disclosure{
+  color:#dce6f8;
+  font-weight:600;
+}
+#gx-store .gx-store-note .gx-price-note{margin-top:5px;color:#94a3b8}
+html.gx-day-mode #gx-store .gx-store-note{
+  border-color:#e2e8f0;
+  background:linear-gradient(115deg,#f3efff,#f0fbff);
+}
+html.gx-day-mode #gx-store .gx-store-note .gx-affiliate-disclosure{color:#334155}
+html.gx-day-mode #gx-store .gx-store-note .gx-price-note{color:#64748b}
+#gx-store .gx-search input{max-width:100%;box-sizing:border-box}
+#gx-store .gx-search input:focus-visible,
+#gx-store .gx-sort select:focus-visible{
+  outline:3px solid rgba(0,217,255,.5);
+  outline-offset:2px;
+}
+@media(max-width:600px){
+  #gx-store .gx-store-note{margin-top:22px;padding:15px 13px}
+  #gx-store .gx-store-note p{font-size:11px}
+}
+@media print{
+  #gx-store{box-shadow:none!important;border:0!important}
+  #gx-store .gx-hero-art,.gx-brandbar .gx-theme-toggle{display:none!important}
+  #gx-store .gx-card{break-inside:avoid;box-shadow:none!important}
+}
+
 ]]></b:skin>
 
     <b:template-skin>
@@ -5857,7 +5900,7 @@ function toProduct(id, v) {
   if (!v || typeof v !== "object") return null;
   const price = Number(v.price);
   const name = typeof v.name === "string" ? v.name.trim() : "";
-  if (!name || !isFinite(price)) return null;
+  if (!name || !isFinite(price) || price < 0 || price > 10000000) return null;
   const link = safeUrl(v.affiliateLink);
   return {
     id: id,
@@ -6074,7 +6117,7 @@ function initStore() {
   if (!host) return;
   const state = { items: [], cat: "All", q: "", sort: "new", loaded: false, error: "" };
 
-  const search = h("input", { type: "search", id: "gx-q", placeholder: "Search products", autocomplete: "off", "aria-label": "Search products" });
+  const search = h("input", { type: "search", id: "gx-q", placeholder: "Search products", autocomplete: "off", maxlength: "100", enterkeyhint: "search", "aria-label": "Search products" });
   const sortSel = h("select", { id: "gx-sort", "aria-label": "Sort products" });
   [["new", "Newest"], ["low", "Price: low to high"], ["high", "Price: high to low"], ["az", "Name: A to Z"]].forEach(function (o) {
     sortSel.append(h("option", { value: o[0], text: o[1] }));
@@ -6116,7 +6159,11 @@ function initStore() {
       h("div", null, h("span", { class: "gx-section-kicker", text: "THE COLLECTION" }), h("h2", { text: "Explore products" })),
       h("span", { class: "gx-section-note", text: "Picked for your everyday" })
     ),
-    grid
+    grid,
+    h("footer", { class: "gx-store-note", "aria-label": "Shopping and affiliate information" },
+      h("p", { class: "gx-affiliate-disclosure", text: "Affiliate disclosure: Some product links are affiliate links. We may earn a commission from qualifying purchases." }),
+      h("p", { class: "gx-price-note", text: "Prices and availability may change. Check the latest details on Daraz before placing an order." })
+    )
   );
   host.insertBefore(root, host.firstChild);
   document.body.classList.add("gx-store-active");
@@ -6166,25 +6213,45 @@ function initStore() {
   function searchNormalize(value) {
     return String(value == null ? "" : value)
       .toLowerCase()
-      .normalize("NFKD")
-      .replace(/[\\u0300-\\u036f]/g, "")
-      .replace(/[^a-z0-9\\s]/g, " ")
-      .replace(/\\s+/g, " ")
+      .normalize("NFKC")
+      .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ")
       .trim();
   }
+  // English + Bangla product synonyms. Search terms are normalized before matching.
   const searchSynonyms = {
-    headphone: ["headphones", "headset", "headsets", "earphone", "earphones", "earbud", "earbuds"],
-    headphones: ["headphone", "headset", "headsets", "earphone", "earphones", "earbud", "earbuds"],
-    earphone: ["earphones", "headphone", "headphones", "earbud", "earbuds", "headset"],
-    earphones: ["earphone", "headphone", "headphones", "earbud", "earbuds", "headset"],
-    earbud: ["earbuds", "earphone", "earphones", "headphone", "headphones"],
-    earbuds: ["earbud", "earphone", "earphones", "headphone", "headphones"],
-    mobile: ["phone", "smartphone", "cellphone"],
-    phone: ["mobile", "smartphone", "cellphone"],
-    laptop: ["notebook"],
-    notebook: ["laptop"],
-    charger: ["charging", "adapter"],
-    mouse: ["mice"]
+    headphone: ["headphones", "headset", "headsets", "earphone", "earphones", "earbud", "earbuds", "হেডফোন", "হেডসেট", "ইয়ারফোন", "ইয়ারফোন"],
+    headphones: ["headphone", "headset", "headsets", "earphone", "earphones", "earbud", "earbuds", "হেডফোন", "হেডসেট", "ইয়ারফোন", "ইয়ারফোন"],
+    earphone: ["earphones", "headphone", "headphones", "earbud", "earbuds", "headset", "ইয়ারফোন", "ইয়ারফোন", "হেডফোন"],
+    earphones: ["earphone", "headphone", "headphones", "earbud", "earbuds", "headset", "ইয়ারফোন", "ইয়ারফোন", "হেডফোন"],
+    earbud: ["earbuds", "earphone", "earphones", "headphone", "headphones", "ইয়ারফোন", "ইয়ারফোন"],
+    earbuds: ["earbud", "earphone", "earphones", "headphone", "headphones", "ইয়ারফোন", "ইয়ারফোন"],
+    "হেডফোন": ["headphone", "headphones", "headset", "earphone", "earphones", "ইয়ারফোন", "ইয়ারফোন"],
+    "হেডসেট": ["headset", "headphone", "headphones"],
+    "ইয়ারফোন": ["earphone", "earphones", "headphone", "headphones", "ইয়ারফোন"],
+    "ইয়ারফোন": ["earphone", "earphones", "headphone", "headphones", "ইয়ারফোন"],
+    mobile: ["phone", "smartphone", "cellphone", "মোবাইল", "ফোন", "স্মার্টফোন"],
+    phone: ["mobile", "smartphone", "cellphone", "মোবাইল", "ফোন", "স্মার্টফোন"],
+    "মোবাইল": ["mobile", "phone", "smartphone", "স্মার্টফোন"],
+    "ফোন": ["phone", "mobile", "smartphone"],
+    laptop: ["notebook", "ল্যাপটপ", "নোটবুক"],
+    notebook: ["laptop", "ল্যাপটপ"],
+    "ল্যাপটপ": ["laptop", "notebook"],
+    charger: ["charging", "adapter", "চার্জার", "অ্যাডাপ্টার"],
+    "চার্জার": ["charger", "adapter"],
+    mouse: ["mice", "মাউস"],
+    "মাউস": ["mouse", "mice"],
+    keyboard: ["কিবোর্ড", "কি বোর্ড"],
+    "কিবোর্ড": ["keyboard"],
+    speaker: ["স্পিকার"],
+    "স্পিকার": ["speaker"],
+    monitor: ["মনিটর"],
+    "মনিটর": ["monitor"],
+    camera: ["ক্যামেরা"],
+    "ক্যামেরা": ["camera"],
+    smartwatch: ["smart watch", "স্মার্টওয়াচ", "স্মার্টওয়াচ"],
+    "স্মার্টওয়াচ": ["smartwatch", "smart watch", "স্মার্টওয়াচ"],
+    "স্মার্টওয়াচ": ["smartwatch", "smart watch", "স্মার্টওয়াচ"]
   };
   function editDistance(a, b) {
     if (Math.abs(a.length - b.length) > 2) return 3;
@@ -6221,7 +6288,9 @@ function initStore() {
         if (alternatives.indexOf(word) >= 0) return true;
         return alternatives.some(function (candidate) {
           const limit = candidate.length >= 9 ? 2 : candidate.length >= 5 ? 1 : 0;
-          return limit > 0 && Math.abs(word.length - candidate.length) <= limit && editDistance(word, candidate) <= limit;
+          return /^[a-z0-9]+$/.test(word) && /^[a-z0-9]+$/.test(candidate) &&
+            limit > 0 && Math.abs(word.length - candidate.length) <= limit &&
+            editDistance(word, candidate) <= limit;
         });
       });
     });
@@ -6544,7 +6613,7 @@ function initAdmin() {
     stopListening();
     root.replaceChildren();
     if (!user) root.append(loginView());
-    else if (ADMIN_UID && user.uid !== ADMIN_UID) root.append(deniedView(user));
+    else if (!ADMIN_UID || user.uid !== ADMIN_UID) root.append(deniedView(user));
     else root.append(panelView(user));
   });
 }
