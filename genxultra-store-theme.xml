@@ -5834,6 +5834,71 @@ function initStore() {
       });
     }));
   }
+  // Smart search: case-insensitive, typo-tolerant, plural-aware and synonym-aware.
+  function searchNormalize(value) {
+    return String(value == null ? "" : value)
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9\\s]/g, " ")
+      .replace(/\\s+/g, " ")
+      .trim();
+  }
+  const searchSynonyms = {
+    headphone: ["headphones", "headset", "headsets", "earphone", "earphones", "earbud", "earbuds"],
+    headphones: ["headphone", "headset", "headsets", "earphone", "earphones", "earbud", "earbuds"],
+    earphone: ["earphones", "headphone", "headphones", "earbud", "earbuds", "headset"],
+    earphones: ["earphone", "headphone", "headphones", "earbud", "earbuds", "headset"],
+    earbud: ["earbuds", "earphone", "earphones", "headphone", "headphones"],
+    earbuds: ["earbud", "earphone", "earphones", "headphone", "headphones"],
+    mobile: ["phone", "smartphone", "cellphone"],
+    phone: ["mobile", "smartphone", "cellphone"],
+    laptop: ["notebook"],
+    notebook: ["laptop"],
+    charger: ["charging", "adapter"],
+    mouse: ["mice"]
+  };
+  function editDistance(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    let prev = [];
+    for (let j = 0; j <= b.length; j++) prev[j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      const row = [i];
+      let min = i;
+      for (let j = 1; j <= b.length; j++) {
+        row[j] = Math.min(row[j - 1] + 1, prev[j] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (row[j] < min) min = row[j];
+      }
+      if (min > 2) return 3;
+      prev = row;
+    }
+    return prev[b.length];
+  }
+  function smartSearchMatch(product, query) {
+    const q = searchNormalize(query);
+    if (!q) return true;
+    const source = searchNormalize([
+      product.name, product.category, product.brand, product.description,
+      product.title, product.tags, product.keywords
+    ].filter(Boolean).join(" "));
+    if (source.indexOf(q) >= 0) return true;
+    const words = source.split(" ");
+    const queryWords = q.split(" ");
+    return queryWords.every(function (queryWord) {
+      const alternatives = [queryWord].concat(searchSynonyms[queryWord] || []);
+      // Match common singular/plural forms without changing the displayed product title.
+      if (queryWord.length > 4 && queryWord.endsWith("s")) alternatives.push(queryWord.slice(0, -1));
+      if (queryWord.length > 4 && !queryWord.endsWith("s")) alternatives.push(queryWord + "s");
+      return words.some(function (word) {
+        if (alternatives.indexOf(word) >= 0) return true;
+        return alternatives.some(function (candidate) {
+          const limit = candidate.length >= 9 ? 2 : candidate.length >= 5 ? 1 : 0;
+          return limit > 0 && Math.abs(word.length - candidate.length) <= limit && editDistance(word, candidate) <= limit;
+        });
+      });
+    });
+  }
+
   function draw() {
     if (!state.loaded && !state.error) {
       grid.className = "gx-grid";
@@ -5847,9 +5912,9 @@ function initStore() {
       count.textContent = "";
       return;
     }
-    const q = state.q.trim().toLowerCase();
+    const q = state.q.trim();
     let list = state.items.filter(function (p) {
-      return (state.cat === "All" || p.category === state.cat) && (!q || (p.name + " " + p.category).toLowerCase().indexOf(q) >= 0);
+      return (state.cat === "All" || p.category === state.cat) && smartSearchMatch(p, q);
     });
     if (state.sort === "low") list.sort(function (a, b) { return a.price - b.price; });
     else if (state.sort === "high") list.sort(function (a, b) { return b.price - a.price; });
