@@ -2768,7 +2768,7 @@ padding:18px 0 14px
 .gx-sort{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#6b6b6b}
 .gx-sort select{
 border:1px solid #000;
-border-radius:0;
+border-radius:10px;
 background:#fff;
 color:#000;
 padding:8px 10px;
@@ -2777,21 +2777,30 @@ font:500 .9rem 'Instrument Sans',Roboto,Arial,sans-serif
 .gx-grid{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
-border-top:1px solid #000;
-border-left:1px solid #000
+gap:18px;
+border:0;
+padding:8px 0 20px
 }
-@media screen and (min-width:760px){.gx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media screen and (min-width:1100px){.gx-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media screen and (min-width:760px){.gx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+@media screen and (min-width:1100px){.gx-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
 .gx-grid.gx-grid-empty{display:block;border:0}
 .gx-card{
 display:flex;
 flex-direction:column;
-border-right:1px solid #000;
-border-bottom:1px solid #000;
+border:1px solid #e7edf5;
+border-radius:20px;
+overflow:hidden;
 background:#fff;
-min-width:0
+min-width:0;
+box-shadow:0 5px 20px rgba(15,35,65,.06);
+transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease
 }
-.gx-media{display:block;aspect-ratio:1/1;background:#f3f3f3;overflow:hidden}
+.gx-card:hover{
+transform:translateY(-4px);
+border-color:#cbdcf2;
+box-shadow:0 14px 32px rgba(15,35,65,.12)
+}
+.gx-media{display:block;aspect-ratio:1/1;background:#f3f6fa;overflow:hidden}
 .gx-media img{
 display:block;
 width:100%;
@@ -2800,7 +2809,7 @@ object-fit:cover;
 transition:transform .25s ease
 }
 .gx-card:hover .gx-media img{transform:scale(1.03)}
-.gx-info{display:flex;flex-direction:column;gap:6px;padding:14px 14px 16px;flex:1}
+.gx-info{display:flex;flex-direction:column;gap:9px;padding:17px 17px 18px;flex:1}
 .gx-cat{font-size:.8rem;color:#6b6b6b}
 .gx-name{
 margin:0;
@@ -2821,11 +2830,12 @@ color:#000
 }
 .gx-buy,.gx-buy:visited{
 display:block;
+border-radius:11px;
 text-align:center;
 background:#000;
 color:#fff;
 border:1px solid #000;
-padding:11px 12px;
+padding:12px 14px;
 font:600 .92rem/1 'Instrument Sans',Roboto,Arial,sans-serif;
 text-decoration:none
 }
