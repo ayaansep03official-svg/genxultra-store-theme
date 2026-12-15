@@ -3199,10 +3199,10 @@ header.centered-top-container .search-expand{
 
 /* Stable sticky header: stays at the top without covering page content */
 header.centered-top-container{
-  position:sticky;
-  top:0;
+  position:static;
+  top:auto;
   width:100%;
-  z-index:1000;
+  z-index:auto;
   background:rgba(11,16,32,.96);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
