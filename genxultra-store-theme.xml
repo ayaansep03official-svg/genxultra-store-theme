@@ -3197,12 +3197,14 @@ header.centered-top-container .search-expand{
 }
 
 
-/* Stable sticky header: stays at the top without covering page content */
+/* Header positioned absolutely at the top of the page */
 header.centered-top-container{
-  position:static;
-  top:auto;
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
   width:100%;
-  z-index:auto;
+  z-index:1000;
   border-radius:0 0 20px 20px;
   overflow:hidden;
   background:rgba(11,16,32,.96);
