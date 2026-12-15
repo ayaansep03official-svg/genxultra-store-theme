@@ -3023,6 +3023,46 @@ color:#fff
 }
 @media (prefers-reduced-motion:reduce){.gx-card{transition:none}.gx-card:hover{transform:none}}
 
+
+/* ---------- GENXULTRA signature header ---------- */
+#gx-store{max-width:1440px;margin:0 auto;padding-left:clamp(16px,4vw,54px);padding-right:clamp(16px,4vw,54px);background:#fff}
+.gx-site-header{
+  position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  margin:0 calc(clamp(16px,4vw,54px)*-1);padding:18px clamp(16px,4vw,54px);
+  min-height:82px;box-sizing:border-box;color:#fff;
+  background:linear-gradient(110deg,#0B1020 0%,#111a35 62%,#21134a 100%);
+  border-bottom:1px solid rgba(0,217,255,.22);
+  box-shadow:0 12px 32px rgba(11,16,32,.16)
+}
+.gx-brand{display:flex;align-items:center;gap:13px;min-width:0;color:#fff!important;text-decoration:none!important}
+.gx-brand-mark{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:linear-gradient(140deg,#713BDB,#00D9FF);box-shadow:0 0 24px rgba(0,217,255,.2)}
+.gx-brand-mark:before{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.42);border-radius:13px}
+.gx-brand-mark span{position:relative;color:#fff;font:900 17px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-1px}
+.gx-brand-copy{display:flex;flex-direction:column;gap:4px}
+.gx-brand-copy strong{font:800 clamp(1rem,2vw,1.25rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:.035em;color:#fff}
+.gx-brand-copy small{font:500 .72rem/1.3 'Instrument Sans',sans-serif;letter-spacing:.035em;color:#9cefff}
+.gx-site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(15px,2.5vw,34px)}
+.gx-site-nav a{position:relative;color:#e8edff!important;text-decoration:none!important;font:700 .72rem/1 'Instrument Sans',sans-serif;letter-spacing:.13em;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
+.gx-site-nav a:not(.gx-nav-cta):after{position:absolute;content:"";left:0;right:100%;bottom:-8px;height:2px;background:#00D9FF;transition:right .2s ease}
+.gx-site-nav a:not(.gx-nav-cta):hover{color:#00D9FF!important}
+.gx-site-nav a:not(.gx-nav-cta):hover:after{right:0}
+.gx-site-nav .gx-nav-cta{padding:13px 17px;border:1px solid rgba(0,217,255,.55);border-radius:999px;background:linear-gradient(110deg,rgba(113,59,219,.32),rgba(0,217,255,.12));color:#fff!important}
+.gx-site-nav .gx-nav-cta:hover{background:linear-gradient(110deg,#713BDB,#087eaa);box-shadow:0 0 22px rgba(0,217,255,.22)}
+.gx-hero{background:linear-gradient(115deg,#0B1020 0%,#17143a 58%,#263b75 100%);border:1px solid rgba(113,59,219,.25);box-shadow:0 22px 55px rgba(11,16,32,.14)}
+.gx-art-word{background:linear-gradient(145deg,#fff,#00D9FF 55%,#713BDB);color:#0B1020;box-shadow:0 15px 55px rgba(0,217,255,.22)}
+.gx-eyebrow,.gx-section-kicker{color:#00bfe8}
+.gx-promo-strip>span:first-child,.gx-promo-arrow{color:#713BDB}
+@keyframes gx-brand-glow{0%,100%{box-shadow:0 0 18px rgba(0,217,255,.16)}50%{box-shadow:0 0 28px rgba(113,59,219,.42),0 0 16px rgba(0,217,255,.2)}}
+.gx-brand-mark{animation:gx-brand-glow 5s ease-in-out infinite}
+@media screen and (max-width:700px){
+  .gx-site-header{align-items:flex-start;flex-direction:column;gap:16px;padding-top:16px;padding-bottom:16px}
+  .gx-brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:14px}
+  .gx-site-nav{width:100%;justify-content:flex-start;gap:clamp(13px,4vw,24px);flex-wrap:wrap}
+  .gx-site-nav a{font-size:.66rem}
+  .gx-site-nav .gx-nav-cta{margin-left:auto;padding:11px 13px}
+}
+@media (prefers-reduced-motion:reduce){.gx-brand-mark{animation:none}.gx-site-nav a{transition:none}}
+
 ]]></b:skin>
 
     <b:template-skin>
@@ -4672,9 +4712,24 @@ function initStore() {
   });
   const cats = h("div", { class: "gx-cats", role: "group", "aria-label": "Categories" });
   const count = h("p", { class: "gx-count", "aria-live": "polite" });
-  const grid = h("div", { class: "gx-grid" });
+  const grid = h("div", { class: "gx-grid", id: "gx-products" });
 
+  const brandHeader = h("header", { class: "gx-site-header", "aria-label": "GENXULTRA STORE header" },
+    h("a", { class: "gx-brand", href: location.origin + "/", "aria-label": "GENXULTRA STORE home" },
+      h("span", { class: "gx-brand-mark", "aria-hidden": "true" }, h("span", { text: "GX" })),
+      h("span", { class: "gx-brand-copy" },
+        h("strong", { text: "GENXULTRA STORE" }),
+        h("small", { text: "Your Smart Shopping Destination" })
+      )
+    ),
+    h("nav", { class: "gx-site-nav", "aria-label": "Main navigation" },
+      h("a", { class: "gx-nav-home", href: location.origin + "/", text: "HOME" }),
+      h("a", { href: "#gx-products", text: "PRODUCTS" }),
+      h("a", { class: "gx-nav-cta", href: "#gx-products", text: "EXPLORE STORE" })
+    )
+  );
   const root = h("section", { id: "gx-store", "aria-label": "Products" },
+    brandHeader,
     h("div", { class: "gx-hero" },
       h("div", { class: "gx-hero-copy" },
         h("span", { class: "gx-eyebrow", text: "GENXULTRA STORE  /  SMART FINDS" }),
