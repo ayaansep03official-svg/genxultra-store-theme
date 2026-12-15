@@ -3023,6 +3023,179 @@ color:#fff
 }
 @media (prefers-reduced-motion:reduce){.gx-card{transition:none}.gx-card:hover{transform:none}}
 
+
+/* ================= GENXULTRA PREMIUM HEADER ================= */
+header.centered-top-container{
+  background:#0b1020!important;
+  color:#fff!important;
+  border-bottom:1px solid rgba(0,217,255,.24);
+  box-shadow:0 14px 38px rgba(5,10,25,.22);
+  overflow:visible;
+}
+header.centered-top-container .centered-top{
+  width:100%;
+  max-width:1320px;
+  margin:0 auto;
+  padding:12px 28px 0;
+  box-sizing:border-box;
+}
+header.centered-top-container .gx-brandbar{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:17px;
+  width:100%;
+  min-height:100px;
+  padding:13px 0 19px;
+  box-sizing:border-box;
+  animation:gxBrandReveal .7s ease both;
+}
+header.centered-top-container .gx-brandbar:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,217,255,.55),rgba(113,59,219,.5),transparent);
+}
+.gx-brand-mark{
+  flex:0 0 62px;
+  width:62px;height:62px;
+  display:grid;place-items:center;
+  border-radius:19px;
+  color:#fff!important;
+  text-decoration:none!important;
+  font:900 25px/1 'Arial',sans-serif;
+  letter-spacing:-2px;
+  background:linear-gradient(140deg,#713bdb 0%,#4b39bc 48%,#00aeca 100%);
+  box-shadow:0 0 0 5px rgba(113,59,219,.13),0 9px 28px rgba(0,217,255,.15);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.gx-brand-mark:hover{
+  transform:translateY(-3px) rotate(-4deg);
+  box-shadow:0 0 0 6px rgba(0,217,255,.12),0 12px 32px rgba(0,217,255,.25);
+}
+.gx-brand-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.gx-brand-kicker{
+  color:#00d9ff;
+  font:700 10px/1.2 Arial,sans-serif;
+  letter-spacing:.2em;
+}
+.gx-brand-title{
+  display:block;
+  color:#fff!important;
+  text-decoration:none!important;
+  font:900 clamp(23px,3.1vw,35px)/1 'Arial',sans-serif;
+  letter-spacing:-1.5px;
+}
+.gx-brand-title span{
+  color:#00d9ff;
+  text-shadow:0 0 18px rgba(0,217,255,.24);
+}
+.gx-brand-tagline{
+  margin:2px 0 0;
+  color:#aebbd1;
+  font:400 12px/1.4 Arial,sans-serif;
+  letter-spacing:.035em;
+}
+.gx-brand-cta{
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:12px 17px;
+  border:1px solid rgba(0,217,255,.5);
+  border-radius:999px;
+  color:#fff!important;
+  background:linear-gradient(110deg,rgba(113,59,219,.2),rgba(0,217,255,.1));
+  text-decoration:none!important;
+  font:700 12px/1 Arial,sans-serif;
+  white-space:nowrap;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.gx-brand-cta span{color:#00d9ff;font-size:17px;line-height:10px}
+.gx-brand-cta:hover{
+  transform:translateY(-2px);
+  border-color:#00d9ff;
+  background:linear-gradient(110deg,rgba(113,59,219,.42),rgba(0,217,255,.2));
+  box-shadow:0 8px 24px rgba(0,217,255,.12);
+}
+header.centered-top-container .blog-name.container{
+  padding-top:5px;
+}
+header.centered-top-container .Header h1,
+header.centered-top-container .Header h1 a,
+header.centered-top-container .Header .title,
+header.centered-top-container .Header .title a{
+  color:#fff!important;
+}
+header.centered-top-container nav{
+  border-top:1px solid rgba(255,255,255,.09);
+}
+header.centered-top-container nav .widget-content ul{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:10px 0 12px;
+  margin:0;
+}
+header.centered-top-container nav .widget-content li{
+  list-style:none;
+  margin:0;
+}
+header.centered-top-container nav .widget-content li a{
+  display:inline-flex;
+  align-items:center;
+  padding:9px 15px;
+  border:1px solid transparent;
+  border-radius:999px;
+  color:#c8d3e6!important;
+  font:700 12px/1 Arial,sans-serif;
+  letter-spacing:.045em;
+  text-decoration:none!important;
+  transition:color .2s ease,background .2s ease,border-color .2s ease;
+}
+header.centered-top-container nav .widget-content li a:hover,
+header.centered-top-container nav .widget-content li.selected a{
+  color:#fff!important;
+  background:rgba(0,217,255,.09);
+  border-color:rgba(0,217,255,.28);
+}
+header.centered-top-container .hamburger-menu,
+header.centered-top-container .search-expand{
+  color:#fff!important;
+}
+@keyframes gxBrandReveal{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:700px){
+  header.centered-top-container .centered-top{padding:9px 16px 0}
+  header.centered-top-container .gx-brandbar{gap:12px;min-height:83px;padding:10px 0 14px}
+  .gx-brand-mark{flex-basis:49px;width:49px;height:49px;border-radius:15px;font-size:21px}
+  .gx-brand-kicker{font-size:8px;letter-spacing:.14em}
+  .gx-brand-title{font-size:clamp(19px,5vw,26px);letter-spacing:-1px}
+  .gx-brand-tagline{font-size:10px}
+  .gx-brand-cta{padding:10px 11px;gap:6px;font-size:10px}
+  header.centered-top-container nav .widget-content ul{justify-content:flex-start;gap:4px;padding:9px 0 11px}
+  header.centered-top-container nav .widget-content li a{padding:8px 11px;font-size:11px}
+}
+@media(max-width:420px){
+  header.centered-top-container .centered-top{padding-left:12px;padding-right:12px}
+  .gx-brandbar{gap:9px!important}
+  .gx-brand-mark{flex-basis:43px;width:43px;height:43px;font-size:19px}
+  .gx-brand-title{font-size:18px}
+  .gx-brand-tagline{font-size:9px}
+  .gx-brand-cta{padding:9px 9px;font-size:9px}
+  .gx-brand-cta span{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  header.centered-top-container .gx-brandbar{animation:none}
+  .gx-brand-mark,.gx-brand-cta{transition:none}
+}
+
 ]]></b:skin>
 
     <b:template-skin>
@@ -4646,6 +4819,54 @@ function smooth() {
   return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 }
 
+
+/* ================= CUSTOM GENXULTRA BRAND HEADER ================= */
+function initBrandHeader() {
+  const header = document.querySelector("header.centered-top-container");
+  const top = header && header.querySelector(".centered-top");
+  if (!top || top.querySelector(".gx-brandbar")) return;
+  const home = location.origin + "/";
+  const bar = document.createElement("div");
+  bar.className = "gx-brandbar";
+  bar.setAttribute("aria-label", "GenXultra Store");
+
+  const mark = document.createElement("a");
+  mark.className = "gx-brand-mark";
+  mark.href = home;
+  mark.setAttribute("aria-label", "GenXultra Store home");
+  mark.textContent = "GX";
+
+  const copy = document.createElement("div");
+  copy.className = "gx-brand-copy";
+  const kicker = document.createElement("span");
+  kicker.className = "gx-brand-kicker";
+  kicker.textContent = "SMART SHOPPING • CURATED FINDS";
+  const title = document.createElement("a");
+  title.className = "gx-brand-title";
+  title.href = home;
+  title.appendChild(document.createTextNode("GENXULTRA "));
+  const store = document.createElement("span");
+  store.textContent = "STORE";
+  title.appendChild(store);
+  const tagline = document.createElement("p");
+  tagline.className = "gx-brand-tagline";
+  tagline.textContent = "Your smart shopping destination.";
+  copy.append(kicker, title, tagline);
+
+  const cta = document.createElement("a");
+  cta.className = "gx-brand-cta";
+  cta.href = home + "#gx-store";
+  cta.appendChild(document.createTextNode("Explore Products"));
+  const arrow = document.createElement("span");
+  arrow.textContent = "↗";
+  cta.appendChild(arrow);
+
+  bar.append(mark, copy, cta);
+  const blogName = top.querySelector(".blog-name");
+  if (blogName) top.insertBefore(bar, blogName);
+  else top.insertBefore(bar, top.firstChild);
+}
+
 /* ---------- header fit: keep the black header band exactly as tall as the header ---------- */
 function fitHeader() {
   const hd = document.querySelector("header.centered-top-container");
@@ -5077,6 +5298,7 @@ function initAdmin() {
 
 /* =====================  START  ===================== */
 function start() {
+  initBrandHeader();
   const path = location.pathname.replace(/\/+$/, "").toLowerCase();
   if (path === ADMIN_PATH) initAdmin();
   else if (document.body.classList.contains("gx-home")) initStore();
