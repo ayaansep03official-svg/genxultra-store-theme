@@ -4400,10 +4400,10 @@ cursor:pointer
 
     <script type='module'>
 //<![CDATA[
-/*GENXULTRA STORE: storefront + admin panel (Firebase Auth + Realtime Database) */
+// GENXULTRA STORE: storefront + admin panel (Firebase Auth + Realtime Database)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, onValue, push, set, update, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";*/
+import { getDatabase, ref, onValue, push, set, update, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCAi7y7dagpRyyjY1qgoNZQLccx60oNGhU",
