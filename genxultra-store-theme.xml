@@ -3657,6 +3657,115 @@ html.gx-day-mode #gx-store .gx-media{
   background:#f1f5f9!important;
 }
 
+
+/* ---------- GENXULTRA ULTIMATE UX & ACCESSIBILITY UPDATE ---------- */
+:root{
+  color-scheme:dark;
+  --gx-purple:#713bdb;
+  --gx-cyan:#00d9ff;
+  --gx-focus:rgba(0,217,255,.42);
+}
+html{scroll-padding-top:24px}
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
+::selection{background:rgba(113,59,219,.38);color:#fff}
+#gx-store, .gx-brandbar{ -webkit-tap-highlight-color:transparent }
+#gx-store :focus-visible,
+.gx-brandbar a:focus-visible,
+.gx-brandbar button:focus-visible{
+  outline:3px solid var(--gx-cyan)!important;
+  outline-offset:4px!important;
+  box-shadow:0 0 0 5px rgba(0,217,255,.12)!important;
+}
+#gx-store .gx-bar{gap:16px}
+#gx-store .gx-sortrow{align-items:center;gap:14px}
+#gx-store .gx-chip{min-height:40px}
+#gx-store .gx-chip:focus-visible{transform:translateY(-1px)}
+#gx-store .gx-card{
+  min-width:0;
+  border:1px solid rgba(151,174,224,.16);
+  box-shadow:0 10px 28px rgba(0,0,0,.16);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+@media(hover:hover){
+  #gx-store .gx-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(0,217,255,.42);
+    box-shadow:0 20px 42px rgba(0,0,0,.25),0 0 0 1px rgba(0,217,255,.06);
+  }
+  #gx-store .gx-media img{transition:transform .35s ease}
+  #gx-store .gx-card:hover .gx-media img{transform:scale(1.035)}
+}
+#gx-store .gx-media{
+  overflow:hidden;
+  background:#f1f5f9!important;
+}
+#gx-store .gx-media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  mix-blend-mode:normal!important;
+  opacity:1!important;
+  filter:none!important;
+}
+#gx-store .gx-buy{
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-align:center;
+}
+#gx-store .gx-buy:focus-visible{outline-offset:3px}
+#gx-store .gx-empty{
+  border-radius:18px;
+  padding:30px 20px;
+  line-height:1.65;
+}
+#gx-store .gx-skel{overflow:hidden}
+#gx-store .gx-skel .gx-media,
+#gx-store .gx-skel .gx-bar1,
+#gx-store .gx-skel .gx-bar2{
+  background:linear-gradient(100deg,rgba(148,163,184,.10) 20%,rgba(148,163,184,.22) 38%,rgba(148,163,184,.10) 56%);
+  background-size:200% 100%;
+  animation:gxShimmer 1.35s ease-in-out infinite;
+}
+@keyframes gxShimmer{to{background-position-x:-200%}}
+html.gx-day-mode{color-scheme:light}
+html.gx-day-mode #gx-store{
+  background:
+    radial-gradient(ellipse at 8% 3%,rgba(113,59,219,.08),transparent 36%),
+    radial-gradient(ellipse at 94% 15%,rgba(0,170,205,.07),transparent 32%),
+    #f8fafc;
+  border-color:#e2e8f0;
+  box-shadow:0 24px 70px rgba(15,35,65,.10);
+}
+html.gx-day-mode #gx-store .gx-card{box-shadow:0 10px 28px rgba(15,35,65,.07)}
+html.gx-day-mode #gx-store .gx-card:hover{box-shadow:0 18px 38px rgba(15,35,65,.13),0 0 0 1px rgba(0,160,190,.08)}
+html.gx-day-mode #gx-store .gx-media{background:#f1f5f9!important}
+html.gx-day-mode #gx-store .gx-media img{mix-blend-mode:normal!important;filter:none!important}
+html.gx-day-mode #gx-store .gx-search input{color:#172033;background:#fff;border-color:#d7e0ec}
+html.gx-day-mode #gx-store .gx-search input::placeholder{color:#64748b}
+.gx-brandbar a{text-decoration:none}
+.gx-brandbar .gx-brand-cta{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.gx-brandbar .gx-brand-cta:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 28px rgba(113,59,219,.28)}
+@media(max-width:760px){
+  #gx-store .gx-sortrow{flex-wrap:wrap;justify-content:space-between}
+  #gx-store .gx-section-heading{gap:8px;align-items:flex-start;flex-direction:column}
+  .gx-brandbar{gap:12px}
+}
+@media(max-width:480px){
+  #gx-store{border-radius:18px}
+  #gx-store .gx-hero{padding-top:34px;padding-bottom:26px}
+  #gx-store .gx-buy{width:100%;min-height:44px}
+  #gx-store .gx-row{align-items:stretch;flex-direction:column;gap:10px}
+  #gx-store .gx-price{line-height:1.2}
+  .gx-brandbar .gx-brand-tagline{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 ]]></b:skin>
 
     <b:template-skin>
