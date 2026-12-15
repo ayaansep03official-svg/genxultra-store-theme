@@ -4493,6 +4493,61 @@ function listen(cb, errCb, onlyBuyable) {
     cb(out);
   }, errCb);
 }
+
+/* ---------- Blogger Posts product source ---------- */
+/* Add the Blogger label "Product" to each product post.
+   In the post body include: Price: 1499, a product image,
+   and a Daraz affiliate link (preferably on a "Buy on Daraz" button). */
+async function loadBloggerProducts() {
+  const endpoint = location.origin + "/feeds/posts/default/-/" + encodeURIComponent("Product") +
+    "?alt=json&max-results=150";
+  const response = await fetch(endpoint, { credentials: "same-origin" });
+  if (!response.ok) throw new Error("Blogger feed returned " + response.status);
+  const data = await response.json();
+  const entries = data && data.feed && data.feed.entry ? data.feed.entry : [];
+  const out = [];
+  entries.forEach(function (entry) {
+    const labels = (entry.category || []).map(function (x) { return clean(x.term, 80).toLowerCase(); });
+    if (labels.indexOf("product") < 0) return;
+    const title = clean(entry.title && entry.title.$t, 180);
+    const html = entry.content && entry.content.$t ? entry.content.$t :
+      (entry.summary && entry.summary.$t ? entry.summary.$t : "");
+    if (!title || !html) return;
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const textContent = (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+    const priceMatch = textContent.match(/(?:price|৳|tk\.?|bdt)\s*[:：-]?\s*([0-9][0-9,]*(?:\.\d{1,2})?)/i) ||
+      textContent.match(/([0-9][0-9,]*(?:\.\d{1,2})?)\s*(?:৳|tk\.?|bdt)/i);
+    const price = priceMatch ? Number(priceMatch[1].replace(/,/g, "")) : NaN;
+    const image = doc.querySelector("img");
+    let link = "";
+    Array.prototype.forEach.call(doc.querySelectorAll("a[href]"), function (a) {
+      if (link) return;
+      const candidate = safeUrl(a.getAttribute("href"));
+      if (candidate && /(^|\.)daraz\.(com|com\.bd)$/i.test(new URL(candidate).hostname)) link = candidate;
+    });
+    if (!link) {
+      const urls = textContent.match(/https?:\/\/[^\s"'<>]+/g) || [];
+      for (let i = 0; i < urls.length && !link; i++) {
+        const candidate = safeUrl(urls[i].replace(/[),.]+$/, ""));
+        if (candidate && /(^|\.)daraz\.(com|com\.bd)$/i.test(new URL(candidate).hostname)) link = candidate;
+      }
+    }
+    if (!isFinite(price) || price < 0 || !link) return;
+    const category = (entry.category || []).map(function (x) { return clean(x.term, 80); })
+      .filter(function (x) { return x.toLowerCase() !== "product"; })[0] || "Other";
+    const published = Date.parse(entry.published && entry.published.$t || "");
+    out.push({
+      id: "blogger-" + clean(entry.id && entry.id.$t, 180),
+      name: title,
+      price: price,
+      category: category,
+      imageUrl: safeUrl(image && (image.getAttribute("src") || image.getAttribute("data-src"))),
+      link: link,
+      createdAt: isFinite(published) ? published : 0
+    });
+  });
+  return out;
+}
 function denied(e) {
   return /permission[_ ]denied/i.test(String((e && (e.code || e.message)) || ""));
 }
@@ -4634,25 +4689,50 @@ function initStore() {
 
   drawCats();
   draw();
-  if (!db) {
-    state.loaded = true;
-    state.error = configured ? "The store could not connect. Please refresh the page." : "";
-    if (!configured) console.warn("GENXULTRA STORE: add your Firebase web config in the theme (FIREBASE_CONFIG).");
-    draw();
-    return;
-  }
-  listen(function (items) {
-    state.items = items;
-    state.loaded = true;
-    state.error = "";
+
+  let firebaseDone = false;
+  let bloggerDone = false;
+  let firebaseItems = [];
+  let bloggerItems = [];
+  let firebaseError = "";
+  function refreshCombined() {
+    state.items = firebaseItems.concat(bloggerItems);
+    state.loaded = firebaseDone && bloggerDone;
+    state.error = state.loaded && !state.items.length && firebaseError
+      ? firebaseError : "";
     drawCats();
     draw();
-  }, function (e) {
-    console.error(e);
-    state.loaded = true;
-    state.error = denied(e) ? "The product list is not publicly readable yet." : "Please refresh the page in a moment.";
-    draw();
-  }, true);
+  }
+
+  // Load Blogger products independently, so Firebase and Blogger can both work.
+  loadBloggerProducts().then(function (items) {
+    bloggerItems = items;
+  }).catch(function (e) {
+    console.error("Blogger product feed failed", e);
+  }).finally(function () {
+    bloggerDone = true;
+    refreshCombined();
+  });
+
+  // Keep the existing live Firebase product listener and Admin Panel intact.
+  if (!db) {
+    firebaseDone = true;
+    firebaseError = configured ? "Firebase could not connect. Blogger products may still be available." : "";
+    if (!configured) console.warn("GENXULTRA STORE: Firebase web config is not configured.");
+    refreshCombined();
+  } else {
+    listen(function (items) {
+      firebaseItems = items;
+      firebaseDone = true;
+      firebaseError = "";
+      refreshCombined();
+    }, function (e) {
+      console.error(e);
+      firebaseDone = true;
+      firebaseError = denied(e) ? "Firebase products are not publicly readable." : "Firebase could not load products.";
+      refreshCombined();
+    }, true);
+  }
 }
 
 /* =====================  ADMIN PANEL  ===================== */
