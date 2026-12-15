@@ -3203,6 +3203,8 @@ header.centered-top-container{
   top:auto;
   width:100%;
   z-index:auto;
+  border-radius:0 0 20px 20px;
+  overflow:hidden;
   background:rgba(11,16,32,.96);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
