@@ -3197,6 +3197,17 @@ header.centered-top-container .search-expand{
 }
 
 
+/* Sticky header: keep the full GENXULTRA header visible while scrolling */
+header.centered-top-container{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(11,16,32,.96);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+}
+
 /* Smooth header navigation + entrance motion */
 header.centered-top-container .gx-brandbar{gap:clamp(12px,2vw,26px);}
 .gx-brand-nav{margin-left:auto;display:flex;align-items:center;gap:8px;}
