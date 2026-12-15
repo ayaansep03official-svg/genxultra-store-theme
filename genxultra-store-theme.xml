@@ -2932,6 +2932,32 @@ cursor:pointer
 .gx-media img{transition:none}
 .gx-card:hover .gx-media img{transform:none}
 }
+/* ---------- GENXULTRA monochrome header + admin polish ---------- */
+.centered-top-container{position:relative}
+.gx-admin-nav-link,.gx-admin-nav-link:visited{
+  position:absolute;right:20px;top:16px;z-index:60;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:38px;box-sizing:border-box;padding:0 17px;
+  border:1px solid #fff;background:#fff;color:#000;
+  font:700 .78rem/1 'Instrument Sans',Roboto,Arial,sans-serif;
+  letter-spacing:.12em;text-decoration:none;text-transform:uppercase;
+  transition:background .18s ease,color .18s ease
+}
+.gx-admin-nav-link:hover{background:#000;color:#fff}
+.gx-admin-nav-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#gx-admin{min-height:58vh;background:#fff;color:#111}
+#gx-admin .gx-login{
+  width:min(100%,480px);margin:clamp(28px,7vw,76px) auto;
+  padding:clamp(24px,5vw,42px);box-shadow:8px 8px 0 #ededed
+}
+#gx-admin .gx-login h2{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.04em}
+#gx-admin .gx-login .gx-btn{width:100%;min-height:46px;margin-top:4px}
+#gx-admin .gx-field input{min-height:44px}
+@media(max-width:600px){
+  .gx-admin-nav-link,.gx-admin-nav-link:visited{right:12px;top:12px;min-height:34px;padding:0 11px;font-size:.7rem}
+  #gx-admin{padding-left:14px;padding-right:14px}
+  #gx-admin .gx-login{margin:24px auto;padding:22px}
+}
 ]]></b:skin>
 
     <b:template-skin>
@@ -4679,7 +4705,7 @@ function initAdmin() {
     const pass = h("input", { type: "password", id: "gx-pass", autocomplete: "current-password", required: true });
     const msg = h("p", { class: "gx-msg", role: "alert" });
     const btn = h("button", { type: "submit", class: "gx-btn", text: "Sign in" });
-    const form = h("form", { class: "gx-box", novalidate: true },
+    const form = h("form", { class: "gx-box gx-login", novalidate: true },
       h("h2", { text: "Admin sign in" }),
       h("label", { class: "gx-field" }, h("span", { text: "Email" }), email),
       h("label", { class: "gx-field" }, h("span", { text: "Password" }), pass),
@@ -4881,11 +4907,26 @@ function initAdmin() {
   });
 }
 
+/* ---------- monochrome admin navigation ---------- */
+function addAdminButton() {
+  if (location.pathname.replace(/\\/+$/, "").toLowerCase() === ADMIN_PATH) return;
+  const header = document.querySelector("header.centered-top-container");
+  if (!header || header.querySelector(".gx-admin-nav-link")) return;
+  const link = h("a", {
+    class: "gx-admin-nav-link",
+    href: ADMIN_PATH,
+    text: "ADMIN",
+    "aria-label": "Open store admin login"
+  });
+  header.append(link);
+}
+
 /* =====================  START  ===================== */
 function start() {
   const path = location.pathname.replace(/\/+$/, "").toLowerCase();
   if (path === ADMIN_PATH) initAdmin();
   else if (document.body.classList.contains("gx-home")) initStore();
+  addAdminButton();
   fitHeader();
   window.addEventListener("resize", fitHeader);
   window.addEventListener("load", fitHeader);
