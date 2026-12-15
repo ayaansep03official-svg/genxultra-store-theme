@@ -2689,6 +2689,56 @@ letter-spacing:-.02em
 :focus-visible{outline:2px solid #000;outline-offset:2px}
 .centered-top-container :focus-visible,.sidebar-container :focus-visible{outline-color:#fff}
 
+/* ---------- GENXULTRA branded header ---------- */
+.gx-store-active .centered-top-container,
+.gx-store-active .centered-top-placeholder{display:none!important}
+#gx-store .gx-site-header{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  margin:14px calc(clamp(16px,4vw,54px)*-1) 0;padding:18px clamp(18px,4vw,54px);
+  border-radius:24px;overflow:hidden;position:relative;isolation:isolate;
+  color:#fff;background:linear-gradient(115deg,#0B1020 0%,#17133c 52%,#25205b 100%);
+  box-shadow:0 14px 36px rgba(30,20,75,.2)
+}
+#gx-store .gx-site-header:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 82% 10%,rgba(0,217,255,.2),transparent 30%),radial-gradient(circle at 12% 110%,rgba(113,59,219,.32),transparent 38%)
+}
+#gx-store .gx-brand{display:flex;align-items:center;gap:12px;min-width:0;color:#fff;text-decoration:none}
+#gx-store .gx-brand-mark{
+  display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:15px;
+  color:#fff;font-weight:900;font-size:19px;letter-spacing:-1px;
+  background:linear-gradient(135deg,#713BDB,#00D9FF);
+  box-shadow:0 0 24px rgba(0,217,255,.25);animation:gx-brand-glow 3s ease-in-out infinite alternate
+}
+#gx-store .gx-brand-copy{display:flex;flex-direction:column;gap:3px}
+#gx-store .gx-brand-name{font-size:clamp(15px,2vw,20px);font-weight:900;letter-spacing:.035em;line-height:1.1}
+#gx-store .gx-brand-tag{font-size:11px;color:rgba(255,255,255,.68);letter-spacing:.025em}
+#gx-store .gx-site-nav{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+#gx-store .gx-site-nav a{
+  display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid transparent;
+  border-radius:999px;color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.055em;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+#gx-store .gx-site-nav a:hover,#gx-store .gx-site-nav a:focus-visible{
+  color:#fff;transform:translateY(-3px);border-color:rgba(0,217,255,.7);
+  background:linear-gradient(110deg,rgba(113,59,219,.42),rgba(0,217,255,.18));
+  box-shadow:0 7px 22px rgba(0,217,255,.16)
+}
+#gx-store .gx-site-nav .gx-nav-cta{
+  border-color:rgba(0,217,255,.42);background:linear-gradient(110deg,#713BDB,#2567c9);
+  box-shadow:0 6px 18px rgba(113,59,219,.25)
+}
+@keyframes gx-brand-glow{from{box-shadow:0 0 12px rgba(0,217,255,.16)}to{box-shadow:0 0 27px rgba(0,217,255,.42)}}
+@media(max-width:640px){
+  #gx-store .gx-site-header{align-items:flex-start;flex-direction:column;gap:15px;padding:17px 18px}
+  #gx-store .gx-site-nav{width:100%;justify-content:flex-start;gap:7px}
+  #gx-store .gx-site-nav a{padding:9px 12px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #gx-store .gx-brand-mark{animation:none}
+  #gx-store .gx-site-nav a{transition:none}
+}
+
 /* ---------- storefront (homepage) ---------- */
 .gx-store-active .widget.FeaturedPost,
 .gx-store-active .widget.Blog,
@@ -4672,7 +4722,7 @@ function initStore() {
   });
   const cats = h("div", { class: "gx-cats", role: "group", "aria-label": "Categories" });
   const count = h("p", { class: "gx-count", "aria-live": "polite" });
-  const grid = h("div", { class: "gx-grid" });
+  const grid = h("div", { class: "gx-grid", id: "gx-products" });
 
   const root = h("section", { id: "gx-store", "aria-label": "Products" },
     h("div", { class: "gx-hero" },
@@ -4709,6 +4759,21 @@ function initStore() {
     ),
     grid
   );
+  const siteHeader = h("header", { class: "gx-site-header" },
+    h("a", { class: "gx-brand", href: "/", "aria-label": "GENXULTRA STORE home" },
+      h("span", { class: "gx-brand-mark", text: "GX" }),
+      h("span", { class: "gx-brand-copy" },
+        h("span", { class: "gx-brand-name", text: "GENXULTRA STORE" }),
+        h("span", { class: "gx-brand-tag", text: "Your Smart Shopping Destination" })
+      )
+    ),
+    h("nav", { class: "gx-site-nav", "aria-label": "Main navigation" },
+      h("a", { href: "/", text: "HOME" }),
+      h("a", { href: "#gx-products", text: "PRODUCTS" }),
+      h("a", { class: "gx-nav-cta", href: "#gx-products", text: "EXPLORE STORE" })
+    )
+  );
+  root.insertBefore(siteHeader, root.firstChild);
   host.insertBefore(root, host.firstChild);
   document.body.classList.add("gx-store-active");
 
