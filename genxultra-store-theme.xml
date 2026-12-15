@@ -2689,6 +2689,31 @@ letter-spacing:-.02em
 :focus-visible{outline:2px solid #000;outline-offset:2px}
 .centered-top-container :focus-visible,.sidebar-container :focus-visible{outline-color:#fff}
 
+/* Remove the leftover Blogger header frame when its title widget is removed. */
+.gx-store-active .centered-top-container,
+.gx-store-active .centered-top-placeholder,
+.gx-store-active .centered-top,
+.gx-store-active .blog-name,
+.gx-store-active .sticky{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.gx-store-active .blog-name .widget.Header,
+.gx-store-active #header,
+.gx-store-active .widget.Header{
+  display:none!important;
+}
+.gx-store-active .centered-top-container,
+.gx-store-active .centered-top-placeholder{
+  min-height:0!important;
+  height:0!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+
 /* ---------- storefront (homepage) ---------- */
 .gx-store-active .widget.FeaturedPost,
 .gx-store-active .widget.Blog,
