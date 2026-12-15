@@ -3204,6 +3204,9 @@ header.centered-top-container{
   left:0;
   right:0;
   width:100%;
+  max-width:100%;
+  margin:0;
+  box-sizing:border-box;
   z-index:1000;
   border-radius:0 0 20px 20px;
   overflow:hidden;
