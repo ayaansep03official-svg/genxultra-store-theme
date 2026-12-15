@@ -5726,7 +5726,30 @@ function initBrandHeader() {
 }
 
 /* ---------- header fit: keep the black header band exactly as tall as the header ---------- */
+/* Keep the GENXULTRA STORE heading from clipping or colliding at narrow widths. */
+function fitBrandTitle() {
+  const title = document.querySelector("header.centered-top-container .gx-brand-title");
+  const copy = title && title.closest(".gx-brand-copy");
+  if (!title || !copy) return;
+  title.style.whiteSpace = "nowrap";
+  title.style.maxWidth = "100%";
+  title.style.display = "block";
+  title.style.fontSize = "";
+  const base = parseFloat(window.getComputedStyle(title).fontSize) || 28;
+  const available = copy.getBoundingClientRect().width;
+  if (!available) return;
+  let size = base;
+  // Reduce only as much as needed; retain the stylesheet size on wider screens.
+  while (title.scrollWidth > available + 1 && size > 15) {
+    size -= 1;
+    title.style.fontSize = size + "px";
+  }
+  title.style.overflow = "hidden";
+  title.style.textOverflow = "clip";
+}
+
 function fitHeader() {
+  fitBrandTitle();
   const hd = document.querySelector("header.centered-top-container");
   const a = document.querySelector(".bg-photo-container");
   const b = document.querySelector(".bg-photo-overlay");
