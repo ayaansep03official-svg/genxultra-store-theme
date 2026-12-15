@@ -10,31 +10,31 @@
 /*
 <!-- Constants -->
 
-<Variable name="damionRegular36" description="Damion Regular 36" type="font" default="400 36px Damion, cursive" hideEditor="true"  value="400 36px Damion, cursive"/>
-<Variable name="damionRegular62" description="Damion Regular 62" type="font" default="400 62px Damion, cursive" hideEditor="true"  value="400 62px Damion, cursive"/>
-<Variable name="playfairDisplayBlack28" description="Playfair Display Black 28" type="font" default="900 28px Playfair Display, serif" hideEditor="true"  value="900 28px Playfair Display, serif"/>
-<Variable name="playfairDisplayBlack36" description="Playfair Display Black 36" type="font" default="900 36px Playfair Display, serif" hideEditor="true"  value="900 36px Playfair Display, serif"/>
-<Variable name="playfairDisplayBlack44" description="Playfair Display Black 44" type="font" default="900 44px Playfair Display, serif" hideEditor="true"  value="900 44px Playfair Display, serif"/>
-<Variable name="robotoNormal15" description="Roboto Normal 15" type="font" default="15px Roboto, sans-serif" hideEditor="true"  value="15px Roboto, sans-serif"/>
-<Variable name="robotoNormal16" description="Roboto Normal 16" type="font" default="16px Roboto, sans-serif" hideEditor="true"  value="16px Roboto, sans-serif"/>
-<Variable name="robotoLightItalic15" description="Roboto Light Italic 15" type="font" default="italic 300 15px Roboto, sans-serif" hideEditor="true"  value="italic 300 15px Roboto, sans-serif"/>
-<Variable name="robotoBold22" description="Roboto Bold 22" type="font" default="bold 22px Roboto, sans-serif" hideEditor="true"  value="bold 22px Roboto, sans-serif"/>
-<Variable name="robotoBold30" description="Roboto Bold 30" type="font" default="bold 30px Roboto, sans-serif" hideEditor="true"  value="bold 30px Roboto, sans-serif"/>
-<Variable name="robotoBold45" description="Roboto Bold 45" type="font" default="bold 45px Roboto, sans-serif" hideEditor="true"  value="bold 45px Roboto, sans-serif"/>
+<Variable name="damionRegular36" description="Damion Regular 36" type="font" default="400 36px Damion, cursive" hideEditor="true" value="400 36px Damion, cursive"/>
+<Variable name="damionRegular62" description="Damion Regular 62" type="font" default="400 62px Damion, cursive" hideEditor="true" value="400 62px Damion, cursive"/>
+<Variable name="playfairDisplayBlack28" description="Playfair Display Black 28" type="font" default="900 28px Playfair Display, serif" hideEditor="true" value="900 28px Playfair Display, serif"/>
+<Variable name="playfairDisplayBlack36" description="Playfair Display Black 36" type="font" default="900 36px Playfair Display, serif" hideEditor="true" value="900 36px Playfair Display, serif"/>
+<Variable name="playfairDisplayBlack44" description="Playfair Display Black 44" type="font" default="900 44px Playfair Display, serif" hideEditor="true" value="900 44px Playfair Display, serif"/>
+<Variable name="robotoNormal15" description="Roboto Normal 15" type="font" default="15px Roboto, sans-serif" hideEditor="true" value="15px Roboto, sans-serif"/>
+<Variable name="robotoNormal16" description="Roboto Normal 16" type="font" default="16px Roboto, sans-serif" hideEditor="true" value="16px Roboto, sans-serif"/>
+<Variable name="robotoLightItalic15" description="Roboto Light Italic 15" type="font" default="italic 300 15px Roboto, sans-serif" hideEditor="true" value="italic 300 15px Roboto, sans-serif"/>
+<Variable name="robotoBold22" description="Roboto Bold 22" type="font" default="bold 22px Roboto, sans-serif" hideEditor="true" value="bold 22px Roboto, sans-serif"/>
+<Variable name="robotoBold30" description="Roboto Bold 30" type="font" default="bold 30px Roboto, sans-serif" hideEditor="true" value="bold 30px Roboto, sans-serif"/>
+<Variable name="robotoBold45" description="Roboto Bold 45" type="font" default="bold 45px Roboto, sans-serif" hideEditor="true" value="bold 45px Roboto, sans-serif"/>
 
 <!-- Variable definitions -->
 
-<Variable name="keycolor" description="Main Color" type="color" default="#000000"  value="#000000"/>
+<Variable name="keycolor" description="Main Color" type="color" default="#000000" value="#000000"/>
 <Variable name="startSide" description="Start side in blog language" type="automatic" default="left" hideEditor="true" />
 <Variable name="endSide" description="End side in blog language" type="automatic" default="right" hideEditor="true" />
 
 <Group description="Page Text">
   <Variable name="body.text.font" description="Font"
       type="font"
-      default="$(robotoNormal15)"  value="15px Roboto, sans-serif"/>
+      default="$(robotoNormal15)" value="15px Roboto, sans-serif"/>
   <Variable name="body.text.color" description="Color"
       type="color"
-      default="#333333"  value="#333333"/>
+      default="#333333" value="#333333"/>
 </Group>
 
 <Group description="Backgrounds">
@@ -42,47 +42,47 @@
       type="length"
       min="420px"
       max="640px"
-      default="420px"  value="420px"/>
+      default="420px" value="420px"/>
   <Variable name="body.background" description="Background"
       color="$(body.background.color)"
       type="background"
-      default="$(color) none repeat scroll top left"  value="$(color) none no-repeat scroll top left"/>
+      default="$(color) none repeat scroll top left" value="$(color) none no-repeat scroll top left"/>
   <Variable name="body.background.color" description="Body background color"
       type="color"
-      default="#000"  value="#000000"/>
+      default="#000" value="#000000"/>
   <Variable name="posts.background.color" description="Post background color"
       type="color"
-      default="#fff"  value="#ffffff"/>
+      default="#fff" value="#ffffff"/>
   <Variable name="body.background.blur" description="Background blur"
       type="length"
       min="0px"
       max="50px"
-      default="0px"  value="0px"/>
+      default="0px" value="0px"/>
 </Group>
 
 <Group description="Links">
   <Variable name="body.link.color" description="Link color"
       type="color"
-      default="#000000"  value="#000000"/>
+      default="#000000" value="#000000"/>
   <Variable name="body.link.visited.color" description="Visited link color"
       type="color"
-      default="$(body.link.color)"  value="#000000"/>
+      default="$(body.link.color)" value="#000000"/>
   <Variable name="body.link.hover.color" description="Link Hover Color"
       type="color"
-      default="$(body.link.color)"  value="#000000"/>
+      default="$(body.link.color)" value="#000000"/>
 </Group>
 
 <Group description="Blog title" selector="div.widget.Header">
   <Variable name="blog.title.font" description="Font"
       type="font"
-      default="$(robotoBold45)"  value="bold 45px Roboto, sans-serif"/>
+      default="$(robotoBold45)" value="bold 45px Roboto, sans-serif"/>
   <Variable name="blog.title.color" description="Color"
       type="color"
-      default="#fff"  value="#ffffff"/>
+      default="#fff" value="#ffffff"/>
   <Variable name="header.icons.color"
       description="Background icons color"
       type="color"
-      default="#fff"  value="#ffffff"/>
+      default="#fff" value="#ffffff"/>
 </Group>
 
 <Group description="Tabs text" selector="div.widget.PageList">
@@ -90,192 +90,192 @@
       type="font"
       family="$(robotoNormal15.family)"
       size="$(robotoNormal15.size)"
-      default="700 normal $(size) $(family)"  value="700 normal $(size) $(family)"/>
+      default="700 normal $(size) $(family)" value="700 normal $(size) $(family)"/>
   <Variable name="tabs.color" description="Text color"
       type="color"
-      default="#ccc"  value="#cccccc"/>
+      default="#ccc" value="#cccccc"/>
   <Variable name="tabs.selected.color" description="Selected color"
       type="color"
-      default="#fff"  value="#ffffff"/>
+      default="#fff" value="#ffffff"/>
   <Variable name="tabs.overflow.background.color" description="Popup background color"
       type="color"
-      default="$(posts.background.color)"  value="#ffffff"/>
+      default="$(posts.background.color)" value="#ffffff"/>
   <Variable name="tabs.overflow.color" description="Popup text color"
       type="color"
-      default="$(posts.text.color)"  value="#757575"/>
+      default="$(posts.text.color)" value="#757575"/>
   <Variable name="tabs.overflow.selected.color" description="Popup selected color"
       type="color"
-      default="$(posts.title.color)"  value="#212121"/>
+      default="$(posts.title.color)" value="#212121"/>
 </Group>
 
 <Group description="Posts" selector="div.widget.Blog">
   <Variable name="posts.title.color" description="Post title color"
       type="color"
-      default="#000"  value="#000000"/>
+      default="#000" value="#000000"/>
   <Variable name="posts.title.font" description="Post title font"
       type="font"
-      default="$(robotoBold22)"  value="bold 22px Roboto, sans-serif"/>
+      default="$(robotoBold22)" value="bold 22px Roboto, sans-serif"/>
   <Variable name="posts.stream.title.font" description="Post title stream font"
       type="font"
-      default="$(robotoBold30)"  value="bold 30px Roboto, sans-serif"/>
+      default="$(robotoBold30)" value="bold 30px Roboto, sans-serif"/>
   <Variable name="posts.text.font" description="Post text font"
       type="font"
-      default="$(body.text.font)"  value="15px Roboto, sans-serif"/>
+      default="$(body.text.font)" value="15px Roboto, sans-serif"/>
   <Variable name="posts.text.color" description="Post text color"
       type="color"
-      default="$(body.text.color)"  value="#333333"/>
+      default="$(body.text.color)" value="#333333"/>
   <Variable name="posts.byline.color" description="Post byline color"
       type="color"
-      default="rgba(0, 0, 0, 0.54)"  value="rgba(0, 0, 0, 0.54)"/>
+      default="rgba(0, 0, 0, 0.54)" value="rgba(0, 0, 0, 0.54)"/>
   <Variable name="blockquote.font" description="Blockquote font"
       type="font"
-      default="$(robotoLightItalic15)"  value="italic 300 15px Roboto, sans-serif"/>
+      default="$(robotoLightItalic15)" value="italic 300 15px Roboto, sans-serif"/>
   <Variable name="blockquote.color" description="Blockquote color"
       type="color"
-      default="#444"  value="#444444"/>
+      default="#444" value="#444444"/>
   <Variable name="posts.icons.color"
       description="Post icons color"
       type="color"
-      default="#707070"  value="#707070"/>
+      default="#707070" value="#707070"/>
 </Group>
 
 <Group description="Search">
   <Variable name="search.input.color" description="Input color"
       type="color"
-      default="$(blog.title.color)"  value="#ffffff"/>
+      default="$(blog.title.color)" value="#ffffff"/>
   <Variable name="search.input.font" description="Input font"
       type="font"
-      default="$(robotoNormal16)"  value="16px Roboto, sans-serif"/>
+      default="$(robotoNormal16)" value="16px Roboto, sans-serif"/>
   <Variable name="search.placeholder.color" description="Placeholder text color"
       type="color"
-      default="$(blog.title.color)"  value="#ffffff"/>
+      default="$(blog.title.color)" value="#ffffff"/>
 </Group>
 
 <Group description="Sharing">
   <Variable name="sharing.background.color"
       description="Sharing background color"
       type="color"
-      default="$(posts.background.color)"  value="#ffffff"/>
+      default="$(posts.background.color)" value="#ffffff"/>
   <Variable name="sharing.text.color" description="Sharing text color"
       type="color"
-      default="$(posts.title.color)"  value="#212121"/>
+      default="$(posts.title.color)" value="#212121"/>
   <Variable name="sharing.icons.color"
       description="Sharing icons color"
       type="color"
-      default="$(sharing.text.color)"  value="#212121"/>
+      default="$(sharing.text.color)" value="#212121"/>
 </Group>
 
 <Group description="Popular posts" selector="div.widget.PopularPosts">
   <Variable name="popularposts.background.color"
       description="Popular post background color"
       type="color"
-      default="$(body.background.color)"  value="#f3f3f3"/>
+      default="$(body.background.color)" value="#f3f3f3"/>
   <Variable name="popularposts.byline.color"
       description="Popular post byline color"
       type="color"
-      default="$(posts.byline.color)"  value="rgba(0, 0, 0, 0.54)"/>
+      default="$(posts.byline.color)" value="rgba(0, 0, 0, 0.54)"/>
   <Variable name="popularposts.title.color"
       description="Popular post title color"
       type="color"
-      default="$(posts.title.color)"  value="#212121"/>
+      default="$(posts.title.color)" value="#212121"/>
   <Variable name="popularposts.text.color"
       description="Popular post text color"
       type="color"
-      default="$(posts.text.color)"  value="#757575"/>
+      default="$(posts.text.color)" value="#757575"/>
   <Variable name="popularposts.link.color"
       description="Popular post link color"
       type="color"
-      default="$(body.link.color)"  value="#000000"/>
+      default="$(body.link.color)" value="#000000"/>
 </Group>
 
 <Group description="Post navigation" selector='div.blog-pager'>
   <Variable name="posts.navigation.link.color"
       description="Post navigation links color"
       type="color"
-      default="$(body.link.color)"  value="#000000"/>
+      default="$(body.link.color)" value="#000000"/>
   <Variable name="posts.navigation.link.visited.color"
       description="Post navigation links visited color"
       type="color"
-      default="$(body.link.visited.color)"  value="#000000"/>
+      default="$(body.link.visited.color)" value="#000000"/>
   <Variable name="posts.navigation.link.hover.color"
       description="Post navigations links hover color"
       type="color"
-      default="$(body.link.hover.color)"  value="#000000"/>
+      default="$(body.link.hover.color)" value="#000000"/>
 </Group>
 
 <Group description="Sidebar" selector="div.sidebar-container">
   <Variable name="sidebar.backgroundColorTop"
       description="Background color (Top)"
       type="color"
-      default="#f7f7f7"  value="#ffffff"/>
+      default="#f7f7f7" value="#ffffff"/>
   <Variable name="sidebar.backgroundColorTopHD"
       description="Background color (Top) - HD"
       type="color"
-      default="rgba(255, 255, 255, 1)"  value="#f7f7f7"/>
+      default="rgba(255, 255, 255, 1)" value="#f7f7f7"/>
   <Variable name="sidebar.backgroundColorBottom"
       description="Background color (Bottom)"
       type="color"
-      default="#fff"  value="#ffffff"/>
+      default="#fff" value="#ffffff"/>
   <Variable name="sidebar.separator.color"
       description="Separator color"
       type="color"
-      default="#ccc"  value="#cccccc"/>
+      default="#ccc" value="#cccccc"/>
   <Variable name="widget.title.color"
       description="Gadget title color"
       type="color"
-      default="#212121"  value="#212121"/>
+      default="#212121" value="#212121"/>
   <Variable name="sidebar.icons.color"
       description="Sidebar icons color"
       type="color"
-      default="#707070"  value="#707070"/>
+      default="#707070" value="#707070"/>
 </Group>
 
 <Group description="Author profile" selector='.widget.Profile'>
   <Variable name="profile.title.color" description="Profile title color"
       type="color"
-      default="rgba(0,0,0,0.52)"  value="rgba(0,0,0,0.52)"/>
+      default="rgba(0,0,0,0.52)" value="rgba(0,0,0,0.52)"/>
   <Variable name="profile.text.color" description="Profile text color"
       type="color"
-      default="rgba(0, 0, 0, 0.54)"  value="rgba(0, 0, 0, 0.54)"/>
+      default="rgba(0, 0, 0, 0.54)" value="rgba(0, 0, 0, 0.54)"/>
   <Variable name="profile.link.color" description="Profile link color"
       type="color"
-      default="$(posts.title.color)"  value="#212121"/>
+      default="$(posts.title.color)" value="#212121"/>
 </Group>
 
 <Group description="Labels" selector=".widget.Label">
   <Variable name="labels.text.color"
       description="Label text color"
       type="color"
-      default="$(body.link.color)"  value="rgba(0,0,0,0.54)"/>
+      default="$(body.link.color)" value="rgba(0,0,0,0.54)"/>
   <Variable name="labels.background.color"
       description="Label background color"
       type="color"
       red="$(labels.text.color.red)"
       green="$(labels.text.color.green)"
       blue="$(labels.text.color.blue)"
-      default="rgba($red, $green, $blue, 0.05)"  value="#f7f7f7"/>
+      default="rgba($red, $green, $blue, 0.05)" value="#f7f7f7"/>
 </Group>
 
 <Group description="Attribution" selector=".widget.Attribution">
   <Variable name="attribution.text.color" description="Attribution text color"
       type="color"
-      default="$(body.text.color)"  value="#757575"/>
+      default="$(body.text.color)" value="#757575"/>
   <Variable name="attribution.link.color" description="Attribution link color"
       type="color"
-      default="$(body.link.color)"  value="#000000"/>
+      default="$(body.link.color)" value="#000000"/>
   <Variable name="attribution.icon.color" description="Attribution icon color"
       type="color"
       default="#707070"
-      hideEditor="true"  value="#707070"/>
+      hideEditor="true" value="#707070"/>
 </Group>
 
 <Group description="Widths">
   <Variable name="sidebar.width" description="Sidebar width" type="length"
-            min="100px" max="1000px" default="284px"  value="284px"/>
+            min="100px" max="1000px" default="284px" value="284px"/>
   <Variable name="content.width" description="Content width" type="length"
-            min="600px" max="2400px" default="1240px"  value="1240px"/>
+            min="600px" max="2400px" default="1240px" value="1240px"/>
   <Variable name="content.margin" description="Content margin" type="length"
-            min="0px" max="1000px" default="117px"  value="117px"/>
+            min="0px" max="1000px" default="117px" value="117px"/>
 </Group>
  */
 
@@ -2932,125 +2932,6 @@ cursor:pointer
 .gx-media img{transition:none}
 .gx-card:hover .gx-media img{transform:none}
 }
-/* ---------- GENXULTRA monochrome header + admin polish ---------- */
-.centered-top-container{position:relative}
-.gx-admin-nav-link,.gx-admin-nav-link:visited{
-  position:absolute;right:20px;top:16px;z-index:60;
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:38px;box-sizing:border-box;padding:0 17px;
-  border:1px solid #fff;background:#fff;color:#000;
-  font:700 .78rem/1 'Instrument Sans',Roboto,Arial,sans-serif;
-  letter-spacing:.12em;text-decoration:none;text-transform:uppercase;
-  transition:background .18s ease,color .18s ease
-}
-.gx-admin-nav-link:hover{background:#000;color:#fff}
-.gx-admin-nav-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#gx-admin{min-height:58vh;background:#fff;color:#111}
-#gx-admin .gx-login{
-  width:min(100%,480px);margin:clamp(28px,7vw,76px) auto;
-  padding:clamp(24px,5vw,42px);box-shadow:8px 8px 0 #ededed
-}
-#gx-admin .gx-login h2{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.04em}
-#gx-admin .gx-login .gx-btn{width:100%;min-height:46px;margin-top:4px}
-#gx-admin .gx-field input{min-height:44px}
-@media(max-width:600px){
-  .gx-admin-nav-link,.gx-admin-nav-link:visited{right:12px;top:12px;min-height:34px;padding:0 11px;font-size:.7rem}
-  #gx-admin{padding-left:14px;padding-right:14px}
-  #gx-admin .gx-login{margin:24px auto;padding:22px}
-}
-
-/* ---------- GENXULTRA classic black & white storefront design ---------- */
-body{background:#f5f5f5;color:#111}
-.centered-top-container{
-  background:#111!important;color:#fff!important;
-  padding:20px 7%!important;box-shadow:none!important
-}
-.centered-top-container a,
-.centered-top-container .blog-name,
-.centered-top-container .blog-name a,
-.centered-top-container .header-widget,
-.centered-top-container .header-widget a{color:#fff!important}
-.centered-top-container .centered-top{max-width:1200px;margin:0 auto}
-.gx-admin-nav-link,.gx-admin-nav-link:visited{
-  background:#fff!important;color:#111!important;border:1px solid #fff!important;
-  border-radius:5px!important;padding:12px 20px!important;min-height:40px!important;
-  font-weight:700!important
-}
-.gx-admin-nav-link:hover{background:#dcdcdc!important;color:#000!important}
-#gx-store{
-  max-width:1150px;margin:0 auto;padding:0 20px 56px;
-  background:transparent
-}
-.gx-hero{
-  margin:0 -20px 32px;padding:65px 20px;
-  background:#171717;color:#fff;text-align:center
-}
-#gx-store .gx-hero h2{
-  max-width:900px;margin:0 auto 15px;text-align:center;
-  color:#fff;font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.025em
-}
-#gx-store .gx-hero p{max-width:650px;margin:0 auto;color:#ccc;line-height:1.65}
-.gx-bar{border:0}
-.gx-search input{
-  padding:15px;border:1px solid #ddd;border-radius:7px;
-  background:#fff;font-size:16px
-}
-.gx-search input:focus-visible{border:1px solid #111;padding:15px;outline:2px solid #bbb}
-.gx-cats{gap:10px;padding:0;margin:18px 0 8px;overflow:visible;flex-wrap:wrap}
-.gx-chip,.gx-chip[aria-pressed="true"]{
-  padding:10px 18px;border:0;border-radius:5px;
-  background:#111;color:#fff
-}
-.gx-chip:hover{background:#555;color:#fff}
-.gx-sortrow{padding:14px 0 20px}
-.gx-sort select{border:1px solid #ddd;border-radius:5px;padding:9px 12px}
-.gx-grid{
-  gap:22px;border:0;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr))
-}
-.gx-card{
-  overflow:hidden;border:0;border-radius:9px;
-  box-shadow:0 2px 10px rgba(0,0,0,.07);
-  transition:transform .18s ease,box-shadow .18s ease
-}
-.gx-card:hover{transform:translateY(-3px);box-shadow:0 7px 20px rgba(0,0,0,.11)}
-.gx-media{background:#eee}
-.gx-info{padding:16px}
-.gx-cat{display:inline-block;background:#eee;color:#444;padding:5px 9px;border-radius:4px;align-self:flex-start}
-.gx-name{font-size:17px}
-.gx-row{gap:12px}
-.gx-price{font-size:1.25rem}
-.gx-buy,.gx-buy:visited{
-  padding:12px;border-radius:5px;background:#111;color:#fff
-}
-.gx-buy:hover{background:#444;color:#fff}
-.gx-empty{padding:30px;border:0;border-radius:9px;background:#fff;text-align:center}
-#gx-admin{
-  margin:35px auto;padding:32px 24px 56px;
-  background:#fff;border-radius:10px;
-  box-shadow:0 2px 12px rgba(0,0,0,.06)
-}
-#gx-admin .gx-box{
-  border:1px solid #e2e2e2;border-radius:9px;
-  background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)
-}
-#gx-admin input,#gx-admin select,#gx-admin textarea{
-  border:1px solid #ddd;border-radius:5px;background:#fff
-}
-#gx-admin button,#gx-admin .gx-btn{
-  border-radius:5px
-}
-@media(max-width:600px){
-  .centered-top-container{padding:18px 14px!important}
-  .gx-hero{padding:48px 18px}
-  #gx-store{padding-left:14px;padding-right:14px}
-  .gx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .gx-info{padding:11px}
-  .gx-name{font-size:15px}
-  .gx-buy,.gx-buy:visited{font-size:.85rem;padding:10px 6px}
-  #gx-admin{margin:15px 10px;padding:22px 14px 36px}
-}
-
 ]]></b:skin>
 
     <b:template-skin>
@@ -3406,7 +3287,7 @@ body{background:#f5f5f5;color:#111}
                       </div>
                     </button>
                     <b:section id='search_top' name='Search (Top)' showaddelement='false'>
-                      <b:widget id='BlogSearch1' locked='true' title='Search This Blog' type='BlogSearch' visible='true'>
+                      <b:widget id='BlogSearch1' locked='true' title='Search For Products' type='BlogSearch' visible='true'>
                         <b:includable id='main'>
   <b:include name='widget-title'/>
   <b:include name='content'/>
@@ -3438,7 +3319,7 @@ body{background:#f5f5f5;color:#111}
 
                 <div class='blog-name container'>
                   <b:section class='container' id='header' name='Header' showaddelement='false'>
-                    <b:widget id='Header1' locked='true' title='GENXULTRA STORE (Header)' type='Header' visible='true'>
+                    <b:widget id='Header1' locked='true' title='GenXultra03store (Header)' type='Header' visible='true'>
                       <b:widget-settings>
                         <b:widget-setting name='displayUrl'/>
                         <b:widget-setting name='displayHeight'>0</b:widget-setting>
@@ -3501,7 +3382,7 @@ body{background:#f5f5f5;color:#111}
                   <b:comment>Nav primarily intended for sections that consist of major navigation blocks.</b:comment>
                   <nav role='navigation'>
                     <b:section class='clearboth' id='page_list_top' name='Page List (Top)' showaddelement='false'>
-                      <b:widget cond='!data:view.isPost' id='PageList1' locked='true' title='' type='PageList' visible='true'>
+                      <b:widget cond='!data:view.isPost' id='PageList1' locked='true' title='Pages' type='PageList' visible='true'>
                         <b:widget-settings>
                           <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"http://genxultrastore2765.blogspot.com/","position":0,"title":"Home"}}]]></b:widget-setting>
                           <b:widget-setting name='homeTitle'>Home</b:widget-setting>
@@ -3615,7 +3496,7 @@ body{background:#f5f5f5;color:#111}
                   </div>
                 </b:if>
                 <b:section class='main' id='page_body' name='Page Body' showaddelement='false'>
-                  <b:widget cond='data:view.isHomepage' id='FeaturedPost1' locked='true' title='' type='FeaturedPost' visible='true'>
+                  <b:widget cond='data:view.isHomepage' id='FeaturedPost1' locked='true' title='Featured Post' type='FeaturedPost' visible='true'>
                     <b:widget-settings>
                       <b:widget-setting name='showSnippet'>true</b:widget-setting>
                       <b:widget-setting name='showPostTitle'>true</b:widget-setting>
@@ -3698,7 +3579,7 @@ body{background:#f5f5f5;color:#111}
           </div>
         </b:includable>
                   </b:widget>
-                  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' visible='true'>
+                  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
                     <b:widget-settings>
                       <b:widget-setting name='showDateHeader'>false</b:widget-setting>
                       <b:widget-setting name='showShareButtons'>true</b:widget-setting>
@@ -4798,7 +4679,7 @@ function initAdmin() {
     const pass = h("input", { type: "password", id: "gx-pass", autocomplete: "current-password", required: true });
     const msg = h("p", { class: "gx-msg", role: "alert" });
     const btn = h("button", { type: "submit", class: "gx-btn", text: "Sign in" });
-    const form = h("form", { class: "gx-box gx-login", novalidate: true },
+    const form = h("form", { class: "gx-box", novalidate: true },
       h("h2", { text: "Admin sign in" }),
       h("label", { class: "gx-field" }, h("span", { text: "Email" }), email),
       h("label", { class: "gx-field" }, h("span", { text: "Password" }), pass),
@@ -5000,26 +4881,11 @@ function initAdmin() {
   });
 }
 
-/* ---------- monochrome admin navigation ---------- */
-function addAdminButton() {
-  if (location.pathname.replace(/\\/+$/, "").toLowerCase() === ADMIN_PATH) return;
-  const header = document.querySelector("header.centered-top-container");
-  if (!header || header.querySelector(".gx-admin-nav-link")) return;
-  const link = h("a", {
-    class: "gx-admin-nav-link",
-    href: ADMIN_PATH,
-    text: "ADMIN",
-    "aria-label": "Open store admin login"
-  });
-  header.append(link);
-}
-
 /* =====================  START  ===================== */
 function start() {
   const path = location.pathname.replace(/\/+$/, "").toLowerCase();
   if (path === ADMIN_PATH) initAdmin();
   else if (document.body.classList.contains("gx-home")) initStore();
-  addAdminButton();
   fitHeader();
   window.addEventListener("resize", fitHeader);
   window.addEventListener("load", fitHeader);
