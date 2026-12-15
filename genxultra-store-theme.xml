@@ -2932,6 +2932,87 @@ cursor:pointer
 .gx-media img{transition:none}
 .gx-card:hover .gx-media img{transform:none}
 }
+/* ---------- GENXULTRA STORE V2 visual refresh ---------- */
+#gx-store{max-width:1440px;margin:0 auto;padding:0 28px 76px}
+.gx-hero{
+position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+justify-content:space-between;gap:28px;min-height:360px;margin:26px 0 0;padding:54px 7%;
+border-radius:28px;background:linear-gradient(115deg,#07152f 0%,#102c59 55%,#155e9a 100%);
+color:#fff
+}
+.gx-hero-copy{position:relative;z-index:2;max-width:680px}
+#gx-store .gx-hero h2{max-width:720px;color:#fff;font-size:clamp(2.7rem,6.5vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:18px 0}
+.gx-hero p{max-width:54ch;color:#dbeafe;font-size:1.05rem;line-height:1.65}
+.gx-eyebrow,.gx-section-kicker{font-size:.72rem;font-weight:800;letter-spacing:.18em;color:#7dd3fc}
+.gx-hero-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.gx-hero-pills span{padding:9px 13px;border:1px solid rgba(255,255,255,.28);border-radius:99px;color:#eff6ff;font-size:.78rem;font-weight:600}
+.gx-hero-art{position:relative;flex:0 0 230px;width:230px;height:230px;display:grid;place-items:center}
+.gx-art-orbit{position:absolute;border:1px solid rgba(186,230,253,.35);border-radius:50%;transform:rotate(-24deg)}
+.gx-orbit-one{width:220px;height:130px}
+.gx-orbit-two{width:160px;height:230px}
+.gx-art-word{display:grid;place-items:center;width:138px;height:138px;border-radius:36px;transform:rotate(-9deg);background:linear-gradient(145deg,#e0f2fe,#60a5fa);color:#08234a;font:900 3.5rem/1 'Bricolage Grotesque',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.gx-art-star{position:absolute;top:14px;right:5px;color:#fef08a;font-size:2.5rem}
+.gx-promo-strip{display:flex;align-items:center;gap:18px;padding:19px 4px;border-bottom:1px solid #dbe4f0;color:#64748b}
+.gx-promo-strip>span:first-child{font-size:.68rem;font-weight:800;letter-spacing:.16em;color:#2563eb}
+.gx-promo-strip strong{font-size:.94rem;color:#0f172a}
+.gx-promo-arrow{margin-left:auto;font-size:1.4rem;color:#2563eb}
+.gx-bar{border:0;padding-top:24px}
+.gx-search input{padding:17px 18px;border:1px solid #dbe4f0;border-radius:14px;background:#f8fafc;font-size:1rem}
+.gx-search input:focus-visible{outline:3px solid #bfdbfe;border-color:#2563eb;padding-bottom:17px}
+.gx-cats{gap:9px;padding:18px 0 0}
+.gx-chip{padding:9px 15px;border:1px solid #e2e8f0;border-radius:99px;background:#fff;color:#475569}
+.gx-chip:hover{border-color:#93c5fd;color:#1d4ed8;background:#eff6ff}
+.gx-chip[aria-pressed="true"]{border-color:#1d4ed8;background:#1d4ed8;color:#fff}
+.gx-sortrow{padding:20px 0}
+.gx-count{color:#64748b}
+.gx-sort select{border:1px solid #dbe4f0;border-radius:10px;padding:9px 12px}
+.gx-section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:28px 0 18px}
+.gx-section-heading h2{margin:5px 0 0;font:800 clamp(1.8rem,4vw,2.5rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:#0f172a}
+.gx-section-kicker{color:#2563eb}
+.gx-section-note{font-size:.85rem;color:#64748b}
+.gx-grid{gap:18px;border:0}
+.gx-card{overflow:hidden;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 5px 20px rgba(15,23,42,.045);transition:transform .2s ease,box-shadow .2s ease}
+.gx-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,23,42,.11)}
+.gx-media{background:#f1f5f9}
+.gx-media img{object-fit:contain;mix-blend-mode:multiply;padding:10px;box-sizing:border-box}
+.gx-info{gap:9px;padding:16px}
+.gx-cat{display:inline-flex;align-self:flex-start;padding:5px 9px;border-radius:99px;background:#eff6ff;color:#1d4ed8;font-size:.72rem;font-weight:700}
+.gx-name{font-size:1.02rem;min-height:2.6em}
+.gx-name a,.gx-name a:visited{color:#0f172a}
+.gx-price{color:#0f3b78;font-size:1.55rem}
+.gx-buy,.gx-buy:visited{border:0;border-radius:10px;background:#155eef;padding:13px;color:#fff}
+.gx-buy:hover{background:#0b3b9b;color:#fff}
+.gx-empty{border:1px dashed #cbd5e1;border-radius:16px;padding:50px 24px;text-align:center}
+#gx-admin{max-width:1040px}
+#gx-admin h2{color:#0f172a}
+.gx-box{border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.05)}
+.gx-field input{border:1px solid #cbd5e1;border-radius:10px}
+.gx-field input:focus-visible{outline:3px solid #bfdbfe;border-color:#2563eb}
+.gx-btn{border:0;border-radius:10px;background:#155eef}
+.gx-btn:hover{background:#0b3b9b;color:#fff}
+.gx-btn.gx-ghost{border:1px solid #cbd5e1;background:#fff;color:#0f172a}
+.gx-btn.gx-ghost:hover{background:#f1f5f9;color:#0f172a}
+.gx-table th{color:#64748b;border-color:#e2e8f0}
+.gx-table td{border-color:#edf2f7}
+.gx-link{color:#1d4ed8}
+.gx-link.gx-danger{color:#b91c1c}
+@media screen and (max-width:700px){
+ #gx-store{padding:0 15px 48px}
+ .gx-hero{min-height:0;margin-top:14px;padding:35px 25px;border-radius:20px}
+ .gx-hero-art{flex-basis:90px;width:90px;height:120px;transform:scale(.62);margin-right:-18px}
+ .gx-art-word{width:125px;height:125px}
+ #gx-store .gx-hero h2{font-size:clamp(2.5rem,11vw,4rem)}
+ .gx-hero p{font-size:.93rem}
+ .gx-promo-strip{gap:10px}
+ .gx-promo-strip strong{font-size:.8rem}
+ .gx-section-note{display:none}
+ .gx-grid{gap:10px}
+ .gx-info{padding:11px}
+ .gx-price{font-size:1.3rem}
+ .gx-buy,.gx-buy:visited{padding:11px 8px;font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){.gx-card{transition:none}.gx-card:hover{transform:none}}
+
 ]]></b:skin>
 
     <b:template-skin>
@@ -4585,13 +4666,36 @@ function initStore() {
 
   const root = h("section", { id: "gx-store", "aria-label": "Products" },
     h("div", { class: "gx-hero" },
-      h("h2", { text: "Daraz, curated." }),
-      h("p", { text: "Hand-picked products with direct links to Daraz. You check out on Daraz at Daraz prices; we may earn a commission at no extra cost to you." })
+      h("div", { class: "gx-hero-copy" },
+        h("span", { class: "gx-eyebrow", text: "GENXULTRA STORE  /  SMART FINDS" }),
+        h("h2", { text: "Find your next favourite." }),
+        h("p", { text: "Discover useful picks across everyday categories. Compare products here, then shop securely on Daraz." }),
+        h("div", { class: "gx-hero-pills" },
+          h("span", { text: "Curated picks" }),
+          h("span", { text: "Easy discovery" }),
+          h("span", { text: "Daraz checkout" })
+        )
+      ),
+      h("div", { class: "gx-hero-art", "aria-hidden": "true" },
+        h("span", { class: "gx-art-orbit gx-orbit-one" }),
+        h("span", { class: "gx-art-orbit gx-orbit-two" }),
+        h("span", { class: "gx-art-star", text: "✦" }),
+        h("span", { class: "gx-art-word", text: "GX" })
+      )
+    ),
+    h("div", { class: "gx-promo-strip" },
+      h("span", { text: "DISCOVER MORE" }),
+      h("strong", { text: "Fresh finds. Everyday essentials. One place." }),
+      h("span", { class: "gx-promo-arrow", text: "↓" })
     ),
     h("div", { class: "gx-bar" },
       h("div", { class: "gx-search" }, search),
       cats,
       h("div", { class: "gx-sortrow" }, count, h("label", { class: "gx-sort" }, h("span", { text: "Sort" }), sortSel))
+    ),
+    h("div", { class: "gx-section-heading" },
+      h("div", null, h("span", { class: "gx-section-kicker", text: "THE COLLECTION" }), h("h2", { text: "Explore products" })),
+      h("span", { class: "gx-section-note", text: "Picked for your everyday" })
     ),
     grid
   );
