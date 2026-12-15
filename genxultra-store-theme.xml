@@ -3369,6 +3369,11 @@ header.centered-top-container .gx-brandbar{gap:clamp(12px,2vw,26px);}
 #gx-store .gx-name a,#gx-store .gx-name a:visited{color:#f4f7ff}
 #gx-store .gx-name a:hover{color:#00d9ff}
 #gx-store .gx-price{color:#00d9ff}
+#gx-store .gx-price-wrap{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#gx-store .gx-old-price{color:#94a3b8;text-decoration:line-through;text-decoration-thickness:1.5px;font-size:.92rem;font-weight:600}
+#gx-store .gx-t-price{white-space:nowrap}
+#gx-store .gx-t-price .gx-old-price{display:block;font-size:.78rem}
+#gx-store .gx-t-price .gx-price{display:block;font-size:1rem}
 #gx-store .gx-buy,#gx-store .gx-buy:visited{
   border:1px solid transparent;
   border-radius:12px;
@@ -3462,6 +3467,7 @@ html.gx-day-mode #gx-store .gx-card:hover{border-color:#a5b4fc;box-shadow:0 16px
 html.gx-day-mode #gx-store .gx-name a,html.gx-day-mode #gx-store .gx-name a:visited{color:#172033}
 html.gx-day-mode #gx-store .gx-cat{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}
 html.gx-day-mode #gx-store .gx-price{color:#1d4ed8}
+html.gx-day-mode #gx-store .gx-old-price{color:#64748b}
 html.gx-day-mode #gx-store .gx-empty{background:#fff;color:#64748b;border-color:#cbd5e1}
 html.gx-day-mode #gx-store .gx-empty strong{color:#172033}
 @media(prefers-reduced-motion:reduce){.gx-theme-toggle{transition:none}.gx-theme-toggle:hover{transform:none}}
@@ -3586,6 +3592,11 @@ html{scroll-behavior:smooth}
   padding:5px 9px
 }
 #gx-store .gx-price{color:#00d9ff}
+#gx-store .gx-price-wrap{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#gx-store .gx-old-price{color:#94a3b8;text-decoration:line-through;text-decoration-thickness:1.5px;font-size:.92rem;font-weight:600}
+#gx-store .gx-t-price{white-space:nowrap}
+#gx-store .gx-t-price .gx-old-price{display:block;font-size:.78rem}
+#gx-store .gx-t-price .gx-price{display:block;font-size:1rem}
 #gx-store .gx-buy,#gx-store .gx-buy:visited{
   border:1px solid transparent;
   border-radius:12px;
@@ -5899,6 +5910,8 @@ const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
 function toProduct(id, v) {
   if (!v || typeof v !== "object") return null;
   const price = Number(v.price);
+  const rawOriginalPrice = Number(v.originalPrice);
+  const originalPrice = isFinite(rawOriginalPrice) && rawOriginalPrice > price && rawOriginalPrice <= 10000000 ? rawOriginalPrice : 0;
   const name = typeof v.name === "string" ? v.name.trim() : "";
   if (!name || !isFinite(price) || price < 0 || price > 10000000) return null;
   const link = safeUrl(v.affiliateLink);
@@ -5906,6 +5919,7 @@ function toProduct(id, v) {
     id: id,
     name: name,
     price: price,
+    originalPrice: originalPrice,
     category: (typeof v.category === "string" && v.category.trim()) || "Other",
     imageUrl: safeUrl(v.imageUrl),
     link: link,
@@ -5944,9 +5958,12 @@ async function loadBloggerProducts() {
     if (!title || !html) return;
     const doc = new DOMParser().parseFromString(html, "text/html");
     const textContent = (doc.body.textContent || "").replace(/\s+/g, " ").trim();
-    const priceMatch = textContent.match(/(?:price|৳|tk\.?|bdt)\s*[:：-]?\s*([0-9][0-9,]*(?:\.\d{1,2})?)/i) ||
-      textContent.match(/([0-9][0-9,]*(?:\.\d{1,2})?)\s*(?:৳|tk\.?|bdt)/i);
+    const originalPriceMatch = textContent.match(/(?:original|regular|old)\s+price\s*[:：-]?\s*(?:৳|tk\.?|bdt)?\s*([0-9][0-9,]*(?:\.\d{1,2})?)/i);
+    const currentPriceText = textContent.replace(/(?:original|regular|old)\s+price\s*[:：-]?\s*(?:৳|tk\.?|bdt)?\s*[0-9][0-9,]*(?:\.\d{1,2})?/ig, "");
+    const priceMatch = currentPriceText.match(/(?:sale\s+)?price\s*[:：-]?\s*(?:৳|tk\.?|bdt)?\s*([0-9][0-9,]*(?:\.\d{1,2})?)/i) ||
+      currentPriceText.match(/(?:৳|tk\.?|bdt)\s*([0-9][0-9,]*(?:\.\d{1,2})?)/i);
     const price = priceMatch ? Number(priceMatch[1].replace(/,/g, "")) : NaN;
+    const originalPrice = originalPriceMatch ? Number(originalPriceMatch[1].replace(/,/g, "")) : 0;
     const image = doc.querySelector("img");
     let link = "";
     Array.prototype.forEach.call(doc.querySelectorAll("a[href]"), function (a) {
@@ -5969,6 +5986,7 @@ async function loadBloggerProducts() {
       id: "blogger-" + clean(entry.id && entry.id.$t, 180),
       name: title,
       price: price,
+      originalPrice: isFinite(originalPrice) && originalPrice > price ? originalPrice : 0,
       category: category,
       imageUrl: safeUrl(image && (image.getAttribute("src") || image.getAttribute("data-src"))),
       link: link,
@@ -6183,7 +6201,10 @@ function initStore() {
         h("span", { class: "gx-cat", text: p.category }),
         h("h3", { class: "gx-name" }, h("a", { href: p.link, target: "_blank", rel: rel, text: p.name })),
         h("div", { class: "gx-row" },
-          h("span", { class: "gx-price", text: money(p.price) }),
+          h("div", { class: "gx-price-wrap" },
+            p.originalPrice > p.price ? h("span", { class: "gx-old-price", text: money(p.originalPrice) }) : null,
+            h("span", { class: "gx-price", text: money(p.price) })
+          ),
           h("a", { class: "gx-buy", href: p.link, target: "_blank", rel: rel, text: "Buy on Daraz" })
         )
       )
@@ -6458,7 +6479,8 @@ function initAdmin() {
     function say(t, ok) { msg.textContent = t; msg.className = "gx-msg" + (ok ? " gx-ok" : ""); }
 
     const fName = h("input", { type: "text", maxlength: "120", required: true, id: "gx-f-name" });
-    const fPrice = h("input", { type: "number", min: "0", step: "0.01", inputmode: "decimal", required: true, id: "gx-f-price" });
+    const fPrice = h("input", { type: "number", min: "0", step: "0.01", inputmode: "decimal", required: true, id: "gx-f-price", placeholder: "200" });
+    const fOriginalPrice = h("input", { type: "number", min: "0", step: "0.01", inputmode: "decimal", id: "gx-f-original-price", placeholder: "300 (optional)" });
     const fCat = h("input", { type: "text", maxlength: "40", required: true, list: "gx-cats-list", id: "gx-f-cat", autocomplete: "off" });
     const dl = h("datalist", { id: "gx-cats-list" });
     const fImg = h("input", { type: "url", required: true, id: "gx-f-img", placeholder: "https://...", spellcheck: "false" });
@@ -6476,7 +6498,8 @@ function initAdmin() {
       h("div", { class: "gx-formgrid" },
         h("div", { class: "gx-cols" },
           h("label", { class: "gx-field" }, h("span", { text: "Product name" }), fName),
-          h("label", { class: "gx-field" }, h("span", { text: "Price (" + CUR + ")" }), fPrice),
+          h("label", { class: "gx-field" }, h("span", { text: "Current price (" + CUR + ")" }), fPrice),
+          h("label", { class: "gx-field" }, h("span", { text: "Original price (" + CUR + ") — optional, shown crossed out" }), fOriginalPrice),
           h("label", { class: "gx-field" }, h("span", { text: "Category" }), fCat, dl),
           h("label", { class: "gx-field" }, h("span", { text: "Image URL" }), fImg),
           h("label", { class: "gx-field" }, h("span", { text: "Daraz affiliate link" }), fLink)
@@ -6501,6 +6524,7 @@ function initAdmin() {
       editId = p.id;
       fName.value = p.name;
       fPrice.value = p.price;
+      fOriginalPrice.value = p.originalPrice > p.price ? p.originalPrice : "";
       fCat.value = p.category;
       fImg.value = p.imageUrl;
       fLink.value = p.link;
@@ -6518,15 +6542,17 @@ function initAdmin() {
       const name = clean(fName.value, 120);
       const category = clean(fCat.value, 40);
       const price = Math.round(Number(fPrice.value) * 100) / 100;
+      const originalPrice = fOriginalPrice.value === "" ? 0 : Math.round(Number(fOriginalPrice.value) * 100) / 100;
       const imageUrl = safeUrl(fImg.value);
       const affiliateLink = safeUrl(fLink.value);
       if (name.length < 2) return say("Enter a product name (at least 2 characters).");
-      if (!fPrice.value || !isFinite(price) || price < 0 || price > 10000000) return say("Enter a valid price, for example 1499.");
+      if (!fPrice.value || !isFinite(price) || price < 0 || price > 10000000) return say("Enter a valid current price, for example 200.");
+      if (fOriginalPrice.value !== "" && (!isFinite(originalPrice) || originalPrice <= price || originalPrice > 10000000)) return say("Original price must be higher than the current price.");
       if (!category) return say("Enter a category.");
       if (!imageUrl) return say("The image URL must start with https://");
       if (!affiliateLink) return say("The affiliate link must start with https://");
       if (affiliateLink.toLowerCase().indexOf("daraz") < 0 && !window.confirm("This link doesn't contain \"daraz\". Save it anyway?")) return;
-      const data = { name: name, price: price, imageUrl: imageUrl, category: category, affiliateLink: affiliateLink };
+      const data = { name: name, price: price, originalPrice: originalPrice, imageUrl: imageUrl, category: category, affiliateLink: affiliateLink };
       save.disabled = true;
       const wasEdit = !!editId;
       let job;
@@ -6574,7 +6600,10 @@ function initAdmin() {
           h("td", { class: "gx-t-img" }, thumb),
           h("td", { class: "gx-t-name" }, h("span", { text: p.name }), p.link ? null : h("em", { text: " (link missing)" })),
           h("td", { text: p.category }),
-          h("td", { class: "gx-t-price", text: money(p.price) }),
+          h("td", { class: "gx-t-price" },
+            p.originalPrice > p.price ? h("span", { class: "gx-old-price", text: money(p.originalPrice) }) : null,
+            h("span", { class: "gx-price", text: money(p.price) })
+          ),
           h("td", { class: "gx-t-act" },
             h("button", { type: "button", class: "gx-link", text: "Edit", "aria-label": "Edit " + p.name, onclick: function () { startEdit(p); } }),
             h("button", { type: "button", class: "gx-link gx-danger", text: "Delete", "aria-label": "Delete " + p.name, onclick: function () {
