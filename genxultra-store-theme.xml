@@ -6669,34 +6669,7 @@ else start();
 
     <b:template-script async='true' name='indie' version='1.0.0'/>
   
-    <!-- GENXULTRA ADSTERRA ADS START -->
-    <!-- Adsterra Native Banner -->
-    <div class="gx-ad-slot" style="max-width:100%;margin:24px auto;text-align:center;overflow:hidden;">
-      <script async="async" fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/a1aa0bec5514ac3da1440c0938333264"></script>
-      <div id="container-a1aa0bec5514ac3da1440c0938333264"></div>
-    </div>
-    <!-- Adsterra 320x50 Banner -->
-    <div class="gx-ad-slot" style="max-width:100%;margin:24px auto;text-align:center;overflow:hidden;">
-      <script type="text/javascript">
-        //<![CDATA[
-        atOptions = {
-          'key' : '49c54472f662f7376d6b8dedbfe9014a',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-        //]]>
-      </script>
-      <script data-cfasync="false" src="https://bicea.org/22/49c54472f662f7376d6b8dedbfe9014a"></script>
-    </div>
-    <!-- Adsterra additional ad format -->
-    <div class="gx-ad-slot" style="max-width:100%;margin:24px auto;text-align:center;overflow:hidden;">
-      <script data-cfasync="false" src="https://bicea.org/14/9fcf4a9e6fef76597f9a962a38161283"></script>
-    </div>
-    <!-- Adsterra Popunder provider script -->
-    <script data-cfasync="false" src="https://afders.org/1/9d9eb9c0076dc6e92e6a7c4bee182178"></script>
-    <!-- GENXULTRA ADSTERRA ADS END -->
+    
 
   </body>
 </html>
